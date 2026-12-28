@@ -1,0 +1,387 @@
+.employee-home .my-info {
+  --inset: clamp(16px, 1.65vw, 30px);
+  font-size: clamp(13px, 0.94vw, 16px);
+  .work-heading > button {
+    background: #0675ee;
+    color: white;
+    border: 0;
+    padding-inline: 18px;
+    height: 36px;
+  }
+  .info-hero,
+  .info-panels section {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .info-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.7vw;
+    overflow: hidden;
+    padding: clamp(16px, 2.8vh, 34px) 3%;
+    background:
+      radial-gradient(
+        ellipse 37% 155% at 100% 120%,
+        color-mix(in srgb, #008cff 15%, transparent),
+        transparent
+      ),
+      var(--card);
+  }
+  svg.info-waves {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 39%;
+    height: 100%;
+    fill: none;
+    stroke: #078fff;
+    opacity: 0.24;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .info-avatar {
+    position: relative;
+    width: clamp(88px, 13.5vh, 146px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, #059aff, #0465f0);
+    background-size: cover;
+    border-radius: 50%;
+    color: white;
+    font-size: clamp(30px, 5vh, 50px);
+    font-weight: 560;
+  }
+  .info-avatar button {
+    position: absolute;
+    right: -3px;
+    bottom: -1px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--mut);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+  .info-avatar button + button {
+    left: -3px;
+  }
+  .info-name > div,
+  .info-location > div,
+  .info-title,
+  .manager-name,
+  .info-doc,
+  .info-doc a,
+  .info-title small {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .info-name > div {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .info-name h2 {
+    overflow-wrap: anywhere;
+    font-size: clamp(20px, 1.85vw, 32px);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .info-name p {
+    font-size: 1.08em;
+    margin: 9px 0;
+    color: var(--mut);
+  }
+  .info-name span[data-active] {
+    display: flex;
+    align-items: center;
+    color: #b64438;
+    font-size: 12px;
+    gap: 5px;
+    padding: 3px 9px;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+  }
+  .info-name span[data-active="true"] {
+    color: var(--status);
+  }
+  .info-name span[data-active]:before {
+    content: "";
+    background: currentColor;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .info-name > div > svg,
+  .info-location svg,
+  .info-title > svg {
+    color: var(--blue);
+  }
+  .info-location {
+    border-left: 1px solid var(--line);
+    padding-left: 3vw;
+    display: grid;
+    gap: 1.9vh;
+    align-content: center;
+    align-self: stretch;
+    overflow-wrap: anywhere;
+  }
+  .info-location svg,
+  .info-title > svg {
+    width: 1.7em;
+    height: 1.7em;
+    stroke-width: 1.65;
+  }
+  .info-location strong {
+    display: block;
+    font-size: 1.22em;
+    font-weight: 550;
+  }
+  .info-panels {
+    display: grid;
+    grid-template-columns: 1fr 1.04fr;
+    gap: var(--gap);
+    flex: 1;
+    animation: profile-in 0.24s ease-out;
+  }
+  .info-panels section {
+    padding: 0 var(--inset) var(--gap);
+    display: flex;
+    flex-direction: column;
+  }
+  .info-title {
+    padding: clamp(10px, 1.8vh, 22px) 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: var(--gap);
+  }
+  .info-title h2 {
+    font-size: clamp(16px, 1.25vw, 23px);
+    margin-right: auto;
+  }
+  .info-title button,
+  .info-correction button {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    height: 26px;
+    font-weight: 430;
+    font-size: 13px;
+  }
+  .info-title small {
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .info-title button:hover,
+  .info-doc,
+  .info-correction button {
+    color: var(--blue);
+  }
+  dl {
+    display: grid;
+    gap: 7px;
+    flex: 1;
+    align-items: start;
+    overflow-wrap: anywhere;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    gap: 12px;
+    line-height: 1.45;
+  }
+  dt {
+    color: var(--mut);
+  }
+  dl + .info-title {
+    border-top: 1px solid var(--line);
+    margin-top: var(--gap);
+  }
+  .manager {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .info-correction {
+    margin-left: auto;
+    margin-top: 6px;
+  }
+  .info-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .info-skills span {
+    background: var(--soft);
+    color: var(--blue);
+    border-radius: 8px;
+    padding: 7px 12px;
+    overflow-wrap: anywhere;
+  }
+  .info-doc {
+    margin-top: 18px;
+    gap: 24px;
+  }
+  .info-doc a {
+    gap: 6px;
+  }
+  .info-panels:has(.info-skills, .info-doc) {
+    flex: initial;
+    dl {
+      flex: none;
+      gap: 16px;
+    }
+  }
+  --status: #008254;
+}
+.dark .employee-home .my-info {
+  --status: #52ea9c;
+  --blue: #37cdf7;
+}
+@keyframes profile-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .employee-home .my-info .info-panels {
+    animation: none;
+  }
+}
+@media (max-width: 1050px), (max-height: 699px) {
+  .employee-home .my-info {
+    height: auto;
+    dl {
+      gap: 12px;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .employee-home .my-info {
+    .info-panels {
+      grid-template-columns: 1fr;
+    }
+    .info-location {
+      grid-column: 1/-1;
+      border: 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 0;
+    }
+    .info-hero {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px;
+    }
+    .info-panels section {
+      padding-bottom: 18px;
+    }
+    .info-title {
+      padding-block: 14px;
+    }
+    .info-name h2 {
+      font-size: 20px;
+    }
+    .info-location svg {
+      width: 18px;
+    }
+    .info-avatar {
+      width: 84px;
+    }
+    .info-hero svg.info-waves {
+      width: 75%;
+      opacity: 0.15;
+    }
+    .info-name > div {
+      gap: 6px;
+    }
+  }
+}
+@media (max-width: 540px) {
+  .employee-home .my-info {
+    --inset: 13px;
+    .work-heading > button {
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+    .info-avatar {
+      grid-column: 1;
+      grid-row: 1/3;
+      width: 74px;
+      font-size: 27px;
+    }
+    .info-avatar button {
+      width: 29px;
+      height: 29px;
+      font-size: 12px;
+    }
+    .info-hero {
+      gap: 8px 12px;
+      padding: 15px;
+    }
+    .info-name {
+      display: contents;
+    }
+    .info-name > div:first-child {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+    }
+    .info-name h2 {
+      font-size: 18px;
+    }
+    .info-name p {
+      grid-row: 2;
+      grid-column: 2;
+      align-self: start;
+      overflow-wrap: anywhere;
+      margin: 0;
+      font-size: 12px;
+    }
+    .info-name > div:last-child {
+      grid-column: 1/-1;
+      gap: 7px;
+    }
+    .info-name > div:last-child button {
+      margin-left: auto;
+    }
+    .info-location > div {
+      gap: 6px;
+    }
+    .info-location {
+      gap: 8px;
+      font-size: 12px;
+    }
+    .info-title {
+      gap: 7px;
+    }
+    .info-title h2 {
+      font-size: 15px;
+    }
+    .info-title small {
+      font-size: 11px;
+    }
+    .work-tabs {
+      gap: 4px;
+      justify-content: space-between;
+    }
+    .work-tabs button {
+      font-size: 12px;
+      padding: 8px 2px;
+    }
+    dl > div {
+      grid-template-columns: 37% minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+}

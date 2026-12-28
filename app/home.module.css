@@ -1,0 +1,128 @@
+.sky {
+  background:
+    radial-gradient(ellipse at 59% 73%, #fff6dc 0, transparent 30%),
+    radial-gradient(ellipse at 90% 34%, #c5e8ff 0, transparent 48%),
+    linear-gradient(155deg, #fcfdff 5%, #e7f4ff 48%, #d5ebff 80%);
+}
+.ink {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: -0.065em;
+  background: linear-gradient(
+      110deg,
+      #173ed0,
+      #1875f9 43%,
+      #009db6 65%,
+      #173ed0
+    )
+    0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.07em;
+}
+.sea {
+  position: absolute;
+  bottom: 0;
+  left: -7%;
+  width: 114%;
+  height: 45%;
+  pointer-events: none;
+  z-index: -1;
+}
+.drift {
+  transform-origin: 50% 90%;
+}
+.halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #3788ff26;
+}
+@media (min-aspect-ratio: 17/10) {
+  .sea {
+    height: 37%;
+  }
+}
+@media (min-aspect-ratio: 21/10) {
+  .sea {
+    height: 27%;
+  }
+}
+@media (max-width: 767px) {
+  .sea {
+    height: 27%;
+    width: 155%;
+    left: -29%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drift {
+    animation: swell 13s ease-in-out infinite alternate;
+  }
+  .drift:nth-of-type(2) {
+    animation-duration: 10s;
+    animation-direction: alternate-reverse;
+  }
+  .drift:nth-of-type(3) {
+    animation-duration: 8s;
+    animation-delay: -5s;
+  }
+  .ink {
+    animation: shine 8s ease-in-out infinite alternate;
+  }
+  .enter {
+    animation: rise 0.72s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .halo {
+    animation: ripple 4.8s ease-out infinite;
+  }
+}
+@keyframes swell {
+  from {
+    transform: translateX(-3%) scaleY(0.93);
+  }
+  to {
+    transform: translateX(3%) scaleY(1.05);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shine {
+  to {
+    background-position: 95% 0;
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+:global(.dark) .sky {
+  background:
+    radial-gradient(ellipse at 65% 70%, #1d4573, transparent 54%),
+    linear-gradient(145deg, #050c1e, #0a2344);
+}
+:global(.dark) .ink {
+  background-image: linear-gradient(105deg, #77b4ff, #5ce8fa, #91afff);
+}
+:global(.dark) .sea {
+  filter: brightness(0.7);
+}

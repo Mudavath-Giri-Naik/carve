@@ -1,0 +1,573 @@
+/* Leave narrow and magnified windows in their single-column reading layout. */
+@media (min-width: 960px) {
+  .frame {
+    --gap: clamp(8px, 1.3vh, 16px);
+    --inset: clamp(10px, 1.6vh, 18px);
+    --space: clamp(5px, 0.88vh, 12px);
+  }
+  .frame header {
+    height: clamp(44px, 6.1vh, 56px);
+  }
+  .frame main {
+    padding: var(--gap) clamp(12px, 1.15vw, 22px);
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 13px;
+    line-height: 1.38;
+  }
+  .frame main,
+  .frame main :global(.grid) {
+    gap: var(--gap);
+    min-width: 0;
+  }
+  .frame main [data-slot="card"] {
+    padding: var(--inset);
+    gap: var(--space);
+    min-width: 0;
+  }
+  .frame main :is(button, a, input, select):not([role="checkbox"]) {
+    font-size: 12px;
+    min-width: 0;
+  }
+  .frame
+    main
+    :is(button, a, input, select):not([role="checkbox"]):not(
+      [data-slot="avatar"]
+    ) {
+    height: clamp(28px, 3.8vh, 36px);
+    padding-block: 2px;
+  }
+  .frame
+    main
+    :is(button, a):not([role="checkbox"]):not(:has(> svg:only-child)) {
+    padding-inline: 10px;
+  }
+  .frame main [data-records] > div {
+    padding-block: 6px;
+  }
+  .frame main [data-records] > div > div:first-child {
+    flex: 1 1 200px;
+  }
+  .frame main :global(.xl\:grid-cols-4) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .frame main :global(.lg\:grid-cols-2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .frame main :global(.lg\:grid-cols-3),
+  .frame main[data-view="/settings"] > div:last-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .frame main [data-slot="card"] strong:global(.text-2xl) {
+    font-size: clamp(18px, 2.5vh, 25px);
+    line-height: 1.2;
+  }
+  .frame main[data-view="/dashboard/employee"] h1 {
+    font-size: clamp(20px, 2.9vh, 27px);
+    line-height: 1.1;
+  }
+  .frame main [data-shift] {
+    padding: clamp(12px, 1.9vh, 24px) 20px;
+  }
+  .frame [data-shift] > div {
+    gap: clamp(8px, 1.3vh, 20px);
+  }
+  .frame [role="timer"] {
+    font-size: clamp(29px, 4.5vh, 43px);
+  }
+  .frame main [data-shift] button:not([role]) {
+    height: clamp(34px, 4.8vh, 44px);
+    font-size: 14px;
+  }
+  .frame main [data-shift] svg[viewBox="0 0 760 260"] {
+    width: min(62%, 72vh);
+  }
+  .frame main [data-stats] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .frame main [data-stats] > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 3px 10px;
+    padding: var(--inset);
+  }
+  .frame [data-stats] > div > div {
+    grid-row: 1/3;
+    align-self: start;
+  }
+  .frame [data-stats] a {
+    position: static;
+  }
+  .frame [data-stats] a svg {
+    position: absolute;
+    top: var(--inset);
+    right: var(--inset);
+  }
+  .frame [data-stats] > div > div > a {
+    width: 0;
+    padding: 0;
+  }
+  .frame [data-stats] p {
+    margin: 0;
+    line-height: 1.25;
+  }
+  .frame [data-stats] p:first-of-type {
+    padding-right: 15px;
+    font-size: 13px;
+  }
+  .frame [data-stats] p:last-child {
+    grid-column: 1/-1;
+    padding-top: 3px;
+  }
+  .frame [data-stats] strong {
+    font-size: clamp(19px, 2.95vh, 27px);
+  }
+  .frame main [data-priorities] > div {
+    justify-content: space-between;
+    padding-inline: var(--inset);
+  }
+  .frame [data-priorities] :global(.divide-y) > div {
+    padding-block: clamp(5px, 1vh, 15px);
+  }
+  .frame [data-priorities] :global(.mb-2) {
+    margin-bottom: 4px;
+  }
+  .frame [data-priorities] :global(.mt-1) {
+    margin-top: 2px;
+  }
+  .frame main [data-portfolio]:not([data-portfolio="CEO"]) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .frame [data-portfolio="Manager"] > div:first-child {
+    grid-column: 1/-1;
+  }
+  .frame [data-portfolio] :global(.border-t) {
+    padding-block: 6px;
+    justify-content: flex-end;
+  }
+  .frame [data-portfolio] :global(.border-t) > div {
+    flex: 1 1 250px;
+  }
+  .frame main[data-view="/projects"] :global(.border-t) {
+    padding-block: 7px;
+    gap: 5px;
+  }
+  .frame main :global(.month-grid) > div:last-child {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .frame main :global(.month-grid) > div:last-child button:not([role]) {
+    height: auto;
+    min-height: clamp(36px, 5.5vh, 62px);
+    line-height: 1.18;
+    gap: 2px;
+    padding: 3px;
+  }
+  .frame main [data-week] p {
+    line-height: 1.35;
+  }
+  .frame main [data-week] [data-slot="chart"] {
+    height: 120px;
+  }
+  .frame main [data-week] > div:last-child {
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .frame main table {
+    font-size: 12px;
+  }
+  .frame main :is(td, th) {
+    padding: 3px 5px;
+    height: 26px;
+  }
+  .frame main[data-view="/my-zone"] table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .frame main[data-view="/my-zone"] td {
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 3px 1px;
+  }
+  .frame main[data-view="/my-zone"] td:first-child {
+    width: 82px;
+    text-align: left;
+  }
+  .frame main [data-summary] [data-slot="chart"]:global(.device-ring) {
+    width: 126px;
+    height: 84px;
+  }
+  .frame main [data-summary] [data-slot="card"] {
+    justify-content: space-between;
+  }
+  .frame main [data-summary] :global(.rounded-lg) {
+    padding: 7px 10px;
+  }
+  .frame main [data-summary] :global(.h-10) {
+    height: 24px;
+  }
+  .frame main [data-hr] {
+    grid-template-columns: minmax(0, 2.35fr) minmax(265px, 1fr);
+  }
+  .frame main [data-hr] [data-slot="chart"] {
+    height: clamp(84px, 13vh, 170px);
+  }
+  .frame main [data-hr] > div:last-child {
+    gap: var(--gap);
+  }
+  .frame main [data-hr] :global(.grid-cols-7) button {
+    height: 38px;
+    gap: 0;
+  }
+  .frame main [data-hr] [data-slot="card"] {
+    gap: 5px;
+    padding: 9px 12px;
+  }
+  .frame main [data-hr] > div:last-child > div:last-child {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .frame main [data-hr] :global(.directory) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .frame main [data-hr] :global(.directory) > div:first-child {
+    grid-column: 1/-1;
+  }
+  .frame main [data-hr] :global(.directory) > div:nth-child(2) {
+    grid-area: 2/1;
+  }
+  .frame main [data-hr] :global(.directory) > div:last-child {
+    grid-area: 2/2;
+  }
+  .frame main [data-hr] [data-slot="table-container"] {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  .frame main :global(.directory) table {
+    table-layout: fixed;
+  }
+  .frame main :global(.directory) :is(td, th) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.18;
+  }
+  .frame main :global(.directory) th button {
+    padding-inline: 0 !important;
+  }
+  .frame main :global(.directory) th:nth-child(1) {
+    width: 26px;
+  }
+  .frame main :global(.directory) th:nth-child(2) {
+    width: 52px;
+  }
+  .frame main :global(.directory) th:nth-child(3) {
+    width: 21%;
+  }
+  .frame main :global(.directory) th:nth-child(4) {
+    width: 23%;
+  }
+  .frame main :global(.directory) th:nth-child(7) {
+    width: 75px;
+  }
+  .frame main :global(.directory) th:last-child {
+    width: 70px;
+  }
+  .frame main :global(.directory) [data-slot="avatar"] {
+    width: 24px;
+    height: 24px;
+  }
+  .frame main :global(.directory) [data-picker] {
+    max-width: 165px;
+  }
+  .frame main :global(.directory) input {
+    max-width: clamp(120px, 14vw, 250px);
+  }
+  .frame aside nav:has([aria-expanded="true"]) a {
+    height: clamp(25px, 3.8vh, 36px);
+  }
+  .frame aside nav:has([aria-expanded="true"]) p {
+    padding-block: 3px;
+  }
+  .frame aside nav:has([aria-expanded="true"]) button {
+    height: clamp(25px, 3.8vh, 28px);
+  }
+  .frame aside nav:has([aria-expanded="true"]) a[class*="text-xs"] {
+    height: clamp(23px, 3.5vh, 32px);
+  }
+  .frame aside nav:has([aria-expanded="true"]) {
+    scrollbar-width: thin;
+  }
+}
+@media (min-width: 960px) and (max-height: 760px) {
+  .frame aside a {
+    height: 31px;
+  }
+  .frame aside p {
+    padding-block: 6px;
+  }
+  .frame main {
+    --gap: 8px;
+    --inset: 10px;
+    --space: 5px;
+    font-size: 12px;
+  }
+  .frame main [data-shift] > div {
+    gap: 7px;
+  }
+  .frame main [data-shift] {
+    padding-block: 10px;
+  }
+  .frame main [data-hr] [data-slot="chart"] {
+    height: 78px;
+  }
+  .frame main [data-summary] [data-slot="card"] {
+    gap: 3px;
+    padding-block: 6px;
+  }
+  .frame main [data-week] [data-slot="chart"] {
+    height: 116px;
+  }
+  .frame main [data-hr] [data-slot="card"] {
+    gap: 3px;
+    padding: 6px 9px;
+  }
+}
+@media (min-width: 960px) {
+  .frame main[data-view="/my-zone"]:has(input[type="month"]) {
+    grid-template-columns: 1fr auto;
+  }
+  .frame main[data-view="/my-zone"]:has(input[type="month"]) > * {
+    grid-column: 1/-1;
+  }
+  .frame main[data-view="/my-zone"]:has(input[type="month"]) > :first-child {
+    grid-area: 1/1;
+  }
+  .frame main[data-view="/my-zone"] > div:has(> input[type="month"]) {
+    grid-area: 1/2;
+  }
+  .frame main [data-shift] button:not([role]) {
+    min-width: 135px;
+  }
+  .frame main [data-slot="card"]:global(.hr-metric) {
+    position: relative;
+    padding: clamp(6px, 1vh, 13px) var(--inset);
+    gap: 1px;
+  }
+  .frame main :global(.hr-metric) strong {
+    line-height: 1.1;
+    font-size: clamp(21px, 2.8vh, 28px);
+  }
+  .frame main :global(.hr-metric) svg {
+    height: 24px;
+    width: 24px;
+    padding: 5px;
+  }
+  .frame main :global(.hr-metric) a {
+    position: absolute;
+    right: var(--inset);
+    bottom: 6px;
+  }
+  .frame main :global(.hr-metric) > div:last-child {
+    padding-top: 3px;
+  }
+  .frame main [data-hr] > div:first-child {
+    gap: var(--gap);
+  }
+  .frame main [data-hr] > div:last-child > div:global(.agenda) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .frame main [data-hr] :global(.agenda) > :is(div:first-child, strong, p) {
+    grid-column: 1/-1;
+  }
+  .frame main [data-hr] :global(.agenda) [data-slot="avatar"] {
+    width: 26px;
+    height: 26px;
+  }
+  .frame main [data-hr] :global(.agenda) > div:nth-child(4) {
+    gap: 3px;
+  }
+  .frame main [data-hr] > div:last-child > div:last-child {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .frame main [data-hr] > div:last-child > div:last-child a {
+    grid-area: 1/2/3/3;
+  }
+  .frame main [data-hr] :global(.directory) th:nth-child(3) {
+    width: 19%;
+  }
+  .frame main [data-hr] :global(.directory) th:nth-child(4) {
+    width: 21%;
+  }
+  .frame main [data-hr] :global(.directory) td:nth-child(3) > span:last-child {
+    flex-wrap: nowrap;
+  }
+  .frame main[data-view="/my-zone"] td {
+    line-height: 1.15;
+    height: 24px;
+  }
+  .frame main[data-view="/people"] :global(.directory) :is(td, th) {
+    padding-block: 2px;
+  }
+}
+@media (min-width: 960px) and (max-height: 800px) {
+  .frame main [data-hr] > div:last-child > div:first-child > button {
+    height: 24px;
+  }
+  .frame main [data-hr] [data-slot="card"] {
+    padding: 6px 10px;
+    gap: 3px;
+  }
+  .frame main [data-hr] [data-slot="chart"] {
+    height: clamp(72px, 11vh, 86px);
+  }
+  .frame main [data-summary] [data-slot="card"] {
+    padding-block: 6px;
+    gap: 4px;
+  }
+  .frame main [data-summary] [data-slot="chart"]:global(.device-ring) {
+    height: 78px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1240px) {
+  .frame main :global(.hr-metric) a {
+    padding-inline: 4px !important;
+  }
+  .frame main :global(.hr-metric) > div:last-child span {
+    font-size: 11px;
+  }
+  .frame main [data-hr] :global(.directory) th:nth-child(7) {
+    width: 65px;
+  }
+  .frame main [data-hr] :global(.directory) th:nth-child(2) {
+    width: 48px;
+  }
+  .frame main [data-hr] :global(.directory) :is(td, th) {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+}
+@media (min-width: 960px) and (max-height: 680px) {
+  .frame main [data-week] [data-slot="card"] {
+    padding-block: 6px;
+  }
+  .frame main :global(.month-grid) > div:last-child button:not([role]) {
+    min-height: 33px;
+    padding: 1px;
+  }
+  .frame main [data-hr] > div:last-child > div:last-child {
+    grid-template-columns: auto auto auto;
+    gap: 2px;
+    font-size: 11px;
+  }
+  .frame main [data-hr] > div:last-child > div:last-child a {
+    grid-area: auto;
+    padding-inline: 4px;
+  }
+  .frame main [data-summary] [data-slot="chart"]:global(.device-ring) {
+    height: 72px;
+  }
+  .frame main [data-summary] :global(.rounded-lg) {
+    padding: 5px 9px;
+  }
+  .frame main [data-hr] :global(.grid-cols-7) button {
+    height: 30px;
+  }
+  .frame main [data-hr] :global(.agenda) {
+    row-gap: 1px;
+  }
+}
+
+@media (min-width: 960px) {
+  .frame main button[role="tab"] {
+    height: clamp(24px, 3.2vh, 32px);
+  }
+}
+
+.frame :global(.records) [data-slot="table-container"] {
+  max-height: min(46dvh, 38rem);
+  overflow: auto;
+}
+.frame :global(.records) td {
+  font-size: 13px;
+}
+@media (min-width: 960px) {
+  .frame {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .frame > div:has(> main) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .frame header {
+    flex-shrink: 0;
+  }
+  .frame main {
+    min-height: 0;
+    overflow: auto;
+    flex: 1;
+  }
+}
+
+.frame :global(.records) td {
+  font-variant-numeric: tabular-nums;
+}
+.frame :global(.records) th {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+.frame :global(.records) td:not(:last-child) {
+  max-width: 21rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.frame :global(.records) td:first-child {
+  min-width: 8rem;
+  font-weight: 500;
+}
+.frame :global(.records) [data-slot="table-container"] {
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+}
+@media (max-width: 767px) {
+  .frame :global(.records) [data-slot="table-container"] {
+    max-height: 60dvh;
+  }
+  .frame :global(.records) th {
+    min-width: 6.5rem;
+  }
+  .frame :global(.records) td:first-child,
+  .frame :global(.records) th:first-child {
+    position: sticky;
+    left: 0;
+    max-width: 8rem;
+    background: var(--card);
+    box-shadow: 1px 0 var(--border);
+  }
+}
+@media (min-width: 960px) {
+  .frame :global(.records) th button {
+    padding-inline: 0 !important;
+  }
+  .frame main:has(> :global(.records)) {
+    grid-auto-rows: max-content;
+  }
+  .frame main > :global(.records) [data-slot="table-container"] {
+    max-height: min(43dvh, 38rem);
+  }
+}

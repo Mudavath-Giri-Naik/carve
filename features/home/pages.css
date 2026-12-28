@@ -1,0 +1,380 @@
+.employee-home main:has(.employee-detail) {
+  display: block;
+  scrollbar-width: thin;
+}
+.employee-home .employee-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 1.8vh, 22px);
+  align-content: start;
+  .detail-heading,
+  .page-tools,
+  .entry,
+  .portfolio-list button,
+  .page-numbers > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .detail-heading {
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+  .detail-heading p,
+  .entry small,
+  p,
+  small {
+    color: var(--mut);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  .detail-heading p {
+    margin-top: 4px;
+  }
+  h1 {
+    font-size: clamp(21px, 1.65vw, 26px);
+    font-weight: 590;
+  }
+  h2 {
+    font-size: 16px;
+    font-weight: 570;
+  }
+  .box,
+  [data-slot="card"],
+  .page-numbers > div,
+  .portfolio-list button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 12px;
+    padding: clamp(13px, 1.3vw, 22px);
+    box-shadow: 0 2px 4px #17386605;
+  }
+  .box {
+    gap: 6px;
+  }
+  [data-slot="card"] {
+    gap: 10px;
+    font-size: 14px;
+  }
+  [data-slot="card"] [data-picker] {
+    min-width: 125px;
+  }
+  [data-slot="card"] button {
+    font-size: 13px;
+  }
+  .page-tools {
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .page-tools h2 {
+    margin-right: auto;
+  }
+  .page-tools input {
+    width: 190px;
+    font-size: 13px;
+  }
+  .page-tools .primary {
+    gap: 7px;
+    padding: 9px 15px;
+  }
+  .page-numbers,
+  .week-strip,
+  .portfolio-list,
+  .report-pair,
+  .attendance-pair {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .page-numbers > div {
+    color: var(--mut);
+    font-size: 13px;
+  }
+  .page-numbers svg,
+  .portfolio-list svg {
+    color: var(--blue);
+    background: var(--soft);
+    padding: 9px;
+    border-radius: 10px;
+    width: 39px;
+    height: 39px;
+  }
+  .page-numbers b,
+  .week-strip b,
+  .week-total {
+    display: block;
+    margin-top: 4px;
+    font-size: 21px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .entry {
+    width: 100%;
+    padding: 10px 6px;
+    text-align: left;
+    font-weight: 490;
+    min-height: 54px;
+  }
+  .entry + .entry {
+    border-top: 1px solid var(--line);
+  }
+  .entry small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  .entry span:nth-child(2) {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .entry svg {
+    color: var(--mut);
+    width: 15px;
+  }
+  .state {
+    color: var(--blue);
+    background: var(--soft);
+    border-radius: 16px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .complete {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 10%, transparent);
+  }
+  .portfolio-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .portfolio-list button {
+    font-weight: 530;
+    padding: 14px;
+  }
+  .portfolio-list small {
+    margin-left: auto;
+  }
+  .sprint-preview {
+    gap: 16px;
+  }
+  .week-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 8px 0 18px;
+  }
+  .week-strip button {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 8px;
+    color: var(--mut);
+  }
+  .week-strip .meter {
+    display: block;
+    width: 85%;
+    margin: 12px auto 0;
+  }
+  .portfolio-list button[aria-pressed="true"],
+  .week-strip button[aria-pressed="true"] {
+    border-color: var(--blue);
+    background: var(--soft);
+    color: var(--blue);
+  }
+  button.entry:hover,
+  .portfolio-list button:hover,
+  .week-strip button:hover {
+    background: var(--soft);
+  }
+  .attendance-pair,
+  .report-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .attendance-pair > article,
+  .attendance-pair > .box {
+    min-height: 210px;
+    justify-content: space-around;
+  }
+  .attendance-pair .meter {
+    width: 100%;
+  }
+  .attendance-pair .clock-actions {
+    flex-wrap: wrap;
+  }
+  .report-pair .box {
+    min-height: 315px;
+  }
+  .history-bars {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    gap: 3%;
+    padding: 15px 0 5px;
+  }
+  .history-bars button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    color: var(--mut);
+    font-size: 12px;
+    min-width: 0;
+  }
+  .history-bars i {
+    width: 86%;
+    position: relative;
+    border-radius: 6px 6px 0 0;
+    background: color-mix(in srgb, var(--blue) 34%, var(--card));
+    transition: background 0.2s;
+  }
+  .history-bars [aria-pressed="true"] i,
+  .history-bars button:hover i {
+    background: var(--blue);
+  }
+  .history-bars span {
+    font-style: normal;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .empty-list {
+    padding: 3rem;
+    text-align: center;
+  }
+}
+@media (max-width: 1100px) {
+  .employee-home .employee-detail {
+    .portfolio-list button {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .portfolio-list small {
+      width: 100%;
+      text-align: left;
+    }
+    .report-pair,
+    .attendance-pair {
+      grid-template-columns: 1fr;
+    }
+    .report-pair .box {
+      min-height: auto;
+    }
+    .history-bars {
+      min-height: 235px;
+    }
+    .page-numbers > div {
+      padding: 12px;
+      gap: 7px;
+    }
+    .page-numbers svg {
+      display: none;
+    }
+  }
+}
+@media (max-width: 740px) {
+  .employee-home .canvas header strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .employee-home .employee-detail {
+    .portfolio-list {
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .portfolio-list small {
+      width: auto;
+    }
+    .portfolio-list button {
+      padding: 8px 12px;
+    }
+    .page-numbers {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .page-numbers b {
+      font-size: 18px;
+    }
+    .page-tools input {
+      width: 100%;
+    }
+    .entry {
+      font-size: 13px;
+      gap: 7px;
+    }
+    .entry small {
+      font-size: 11px;
+    }
+    .week-strip {
+      gap: 4px;
+    }
+    .week-strip button {
+      font-size: 11px;
+      padding: 10px 2px;
+    }
+    .week-strip b {
+      font-size: 14px;
+    }
+    .history-bars {
+      gap: 1%;
+    }
+    .history-bars button {
+      font-size: 10px;
+    }
+    .history-bars span {
+      font-size: 10px;
+    }
+    .history-bars button:nth-child(even) span {
+      bottom: calc(100% + 16px);
+    }
+    .attendance-pair .clock-actions {
+      gap: 4px;
+    }
+    .clock-actions .link {
+      font-size: 12px;
+    }
+    .attendance-pair article {
+      min-height: 236px;
+    }
+    [data-slot="card"] [data-picker] {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .sprint-kpis {
+      gap: 12px;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .employee-detail {
+    animation: employee-enter 0.22s ease-out;
+  }
+}
+
+@media (min-width: 1024px) {
+  .employee-home main[data-page="Settings"] .employee-detail > div.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .employee-home main[data-page="Settings"] [data-slot="card"] {
+    gap: 12px;
+    padding: 16px;
+  }
+}
+@media (max-width: 740px) {
+  .employee-home main[data-page="Leaves & WFH"] .employee-detail > div.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .employee-home
+    main[data-page="Leaves & WFH"]
+    .employee-detail
+    > div.grid
+    [data-slot="card"] {
+    padding: 10px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+}

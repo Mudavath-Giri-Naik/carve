@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="crest" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#1842cb"/><stop offset=".56" stop-color="#147aff"/><stop offset="1" stop-color="#19d3eb"/></linearGradient>
+    <linearGradient id="curl" x1=".1" y1=".8" x2=".93" y2=".3"><stop stop-color="#0c36c3"/><stop offset=".6" stop-color="#176bff"/><stop offset="1" stop-color="#06c6ef"/></linearGradient>
+  </defs>
+  <path fill="url(#crest)" d="M5 43C-4 16 24-7 48 7c6 3 10 8 12 15C49 11 34 14 27 24c-6 8-9 17-22 19Z"/>
+  <path fill="url(#curl)" d="M6 46c13-1 18-11 23-19 5-7 14-10 22-6-10 0-16 9-12 17 4 8 15 7 22-2C57 63 21 70 6 46Z"/>
+</svg>

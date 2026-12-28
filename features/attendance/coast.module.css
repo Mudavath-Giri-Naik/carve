@@ -1,0 +1,100 @@
+.scene {
+  --paper: #edf6ff;
+  --sky: #9ed6ff;
+  --haze: #ffe5bf;
+  --ridge: #a0bfdb;
+  --distant: #598ec4;
+  --mid: #4588c1;
+  --cliff: #23538c;
+  --front: #13376d;
+  --water: #94d7ef;
+  --surf: #268dc6;
+  --glint: #fff8d6;
+  background: var(--paper);
+}
+:global(.dark) .scene {
+  --paper: #0d233e;
+  --sky: #111f52;
+  --haze: #635691;
+  --ridge: #474883;
+  --distant: #313c75;
+  --mid: #1a3364;
+  --cliff: #0c2045;
+  --front: #061532;
+  --water: #456cad;
+  --surf: #112e5f;
+  --glint: #b0daff;
+}
+.coast {
+  position: absolute;
+  width: min(66%, 870px);
+  height: 100%;
+  right: 0;
+  bottom: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 56%);
+  pointer-events: none;
+}
+@media (max-width: 1050px) {
+  .coast {
+    width: 59%;
+    mask-image: linear-gradient(90deg, transparent 12%, #000 69%);
+  }
+}
+@media (max-width: 760px) {
+  .coast {
+    top: 0;
+    width: 100%;
+    height: 146px;
+    mask-image:
+      linear-gradient(90deg, transparent 31%, #000 78%),
+      linear-gradient(180deg, black 72%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cloud {
+    animation: glide 22s ease-in-out infinite alternate;
+  }
+  .birds {
+    animation: glide 11s ease-in-out infinite alternate-reverse;
+  }
+  .tide {
+    animation: ripple 4s ease-in-out infinite alternate;
+  }
+  .beam {
+    animation: beam 4s ease-in-out infinite;
+  }
+  .arrival {
+    animation: arrive 0.42s ease-out both;
+  }
+}
+@keyframes glide {
+  to {
+    transform: translate(36px, -7px);
+  }
+}
+@keyframes ripple {
+  from {
+    opacity: 0.62;
+    transform: translateX(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(6px);
+  }
+}
+@keyframes beam {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+}

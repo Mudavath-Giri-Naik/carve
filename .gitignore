@@ -1,0 +1,15 @@
+node_modules
+.next
+test-results
+*.log
+*.tsbuildinfo
+screens/check.jpg
+next-env.d.ts
+
+# Local settings and generated test output
+.env*
+!.env.example
+/screens/
+/fit-recheck/
+/*-results/
+/playwright-report/
