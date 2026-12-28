@@ -148,7 +148,7 @@ export function logout() {
   if (old) tab.removeItem("chat" + old.id + old.role);
   tab.removeItem("fail");
   tab.removeItem(key);
-  location.replace("/");
+  location.replace("/login");
 }
 export async function reset() {
   if (

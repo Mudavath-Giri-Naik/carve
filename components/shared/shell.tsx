@@ -246,8 +246,11 @@ export default function Shell() {
   const [s, set] = useState<ReturnType<typeof session>>(null);
   useEffect(() => {
     function check() {
+      if (!session() && location.pathname === home("Employee")) {
+        activate("C1001", "Employee");
+      }
       const v = session();
-      if (!v) location.replace("/");
+      if (!v) location.replace("/login");
       else set(v);
     }
     check();
@@ -398,7 +401,7 @@ function Frame() {
     );
   }, [activeTab, path]);
   const prefs = db.prefs[p.id] || {},
-    theme = prefs.Appearance || "System";
+    theme = prefs.Appearance || "Dark";
   useAppearance(theme);
   const preview =
     r === "Employee" &&
@@ -734,7 +737,7 @@ function Frame() {
   function switchUser(email: string) {
     const user = login(db, email);
     if (user) router.replace(landing(db, user.view));
-    else location.replace("/");
+    else location.replace("/login");
   }
   const users = db.people.filter(
     (x) =>

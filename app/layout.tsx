@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 export const metadata = { title: "CARVE | Workspace" };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
       <body className={GeistSans.className + " text-sm tabular-nums"}>
         <TooltipProvider>{children}</TooltipProvider>
         <Confirmation />

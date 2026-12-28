@@ -81,7 +81,8 @@ test("Employee home keeps the linked demo consistent across screen sizes", async
   await button("Previous month").click();
   await button("Full table").click();
   await expect(p.locator(".matrix")).toBeVisible();
-  await button("Theme").click();
   await expect(p.locator("html")).toHaveClass(/dark/);
+  await button("Theme").click();
+  await expect(p.locator("html")).not.toHaveClass(/dark/);
   expect(errors).toEqual([]);
 });

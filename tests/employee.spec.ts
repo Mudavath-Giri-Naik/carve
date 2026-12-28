@@ -1,7 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 
 async function sign(page: Page) {
-  await page.goto("/");
+  await page.goto("/login");
   await page
     .getByRole("button", { name: "Sign in with Microsoft 365" })
     .click();
@@ -63,7 +63,7 @@ test("blocked IndexedDB writes keep a usable tab snapshot", async ({
     page.getByRole("button", { name: "Check out", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Theme", exact: true }).click();
-  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
   await page.getByRole("button", { name: "Check out", exact: true }).click();
   await expect(page.getByText("Day complete")).toBeVisible();
 });
@@ -71,7 +71,7 @@ test("responsive attendance and both themes", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/login");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.screenshot({ path: "screens/login-dark.png" });
   await sign(page);
@@ -123,7 +123,7 @@ test("responsive attendance and both themes", async ({ page }) => {
 test("incompatible saved data falls back to the bundled directory", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/login");
   await page.evaluate(async () => {
     await new Promise<void>((resolve, reject) => {
       const db = indexedDB.open("keyval-store");

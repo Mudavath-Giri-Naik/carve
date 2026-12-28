@@ -259,7 +259,7 @@ export function Preferences() {
     <div className={grid + " lg:grid-cols-2"}>
       {Object.entries({
         Appearance: {
-          Appearance: ["System", "Light", "Dark"],
+          Appearance: ["Dark", "Light", "System"],
           Density: ["Comfortable", "Compact"],
         },
         Notifications: {

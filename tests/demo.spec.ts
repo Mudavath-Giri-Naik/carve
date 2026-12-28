@@ -12,7 +12,7 @@ async function choose(
 }
 async function sign(page: Page) {
   page.on("pageerror", (e) => console.error(e));
-  await page.goto("/");
+  await page.goto("/login");
   await page.getByText("Welcome to Carve.").waitFor();
   await page
     .getByRole("button", { name: "Sign in with Microsoft 365" })
@@ -34,7 +34,7 @@ async function shot(page: Page, name: string, width: number) {
     .toBeLessThanOrEqual(width);
 }
 test("sign in, HR and logout", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/login");
   await shot(page, "login", 1366);
   await shot(page, "login", 390);
   await sign(page);
