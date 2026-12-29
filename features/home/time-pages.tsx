@@ -1,7 +1,7 @@
-import { leave as leaveDays } from "@/domain/model";
-import { useState, useEffect } from "react";
+import { useToday } from "./use-today";
+import { work } from "@/domain/model";
+import { useState, useEffect, useRef } from "react";
 import {
-  parse,
   addMonths,
   format,
   startOfMonth,
@@ -9,9 +9,8 @@ import {
   startOfWeek,
   endOfWeek,
   eachDayOfInterval,
-  parseISO,
+  isSameDay,
   isWeekend,
-  addMinutes,
 } from "date-fns";
 import {
   ArrowRight,
@@ -24,24 +23,13 @@ import {
   CircleAlert,
   Plus,
   NotebookText,
-  Building2,
   House,
   CircleCheck,
-  Trash2,
 } from "lucide-react";
-import { useWork, Export, Button, Pick } from "@/components/shared/work";
+import { useWork, Button } from "@/components/shared/work";
 import { ViewTabs } from "@/components/shared/movement";
 import { Details, useHome } from "./shared";
-import {
-  sum,
-  projects,
-  categories,
-  demoDate,
-  week,
-  priorities,
-  type Log,
-} from "./model";
-import { Attendance, TimeEntry } from "./today";
+import { sum, week } from "./model";
 import {
   entries,
   logged,
@@ -50,111 +38,29 @@ import {
   offset,
   keyOf,
   requests,
-  tag,
 } from "./time-data";
 import { TimeOff } from "./time-off";
 import "./time.css";
 
-function EntryEditor({ day }: { day: number }) {
-  const { s, update, close } = useHome();
-  const [rows, set] = useState(() => entries(s, day));
-  const total = sum(rows.map((l) => l.hours));
-  function patch(i: number, v: Partial<Log>) {
-    set(rows.map((l, k) => (k === i ? { ...l, ...v } : l)));
-  }
-  return (
-    <form
-      className="grid gap-3"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (total > 24) return;
-        const done =
-          day === 3
-            ? [
-                ...s.done.filter((t) => t !== priorities[0]),
-                ...(total >= 8 ? [priorities[0]] : []),
-              ]
-            : s.done;
-        update({
-          hiddenDays: [...new Set([...(s.hiddenDays ?? []), day])],
-          logs: [...s.logs.filter((l) => l.day !== day), ...rows],
-          done,
-        });
-        close();
-      }}
-    >
-      {rows.map((l, i) => (
-        <div key={i} className="grid gap-2 border rounded-lg p-3">
-          <div className="flex gap-2">
-            <input
-              aria-label="Description"
-              className="border rounded-md min-w-0 flex-1 px-2"
-              placeholder="Description"
-              maxLength={70}
-              value={l.title ?? ""}
-              onChange={(e) => patch(i, { title: e.target.value })}
-            />
-            <Button
-              type="button"
-              variant="ghost"
-              aria-label="Remove entry"
-              onClick={() => set(rows.filter((_, j) => i !== j))}
-            >
-              <Trash2 />
-            </Button>
-          </div>
-          <div className="flex gap-2 flex-wrap">
-            <Pick
-              label="Project"
-              options={projects.map((p) => p.name)}
-              value={projects[l.project].name}
-              onChange={(v) =>
-                patch(i, { project: projects.findIndex((p) => p.name === v) })
-              }
-            />
-            <Pick
-              label="Category"
-              options={categories}
-              value={categories[l.category]}
-              onChange={(v) => patch(i, { category: categories.indexOf(v) })}
-            />
-            <input
-              type="number"
-              required
-              aria-label="Hours"
-              min=".25"
-              step=".25"
-              max="24"
-              className="w-20 border rounded-md px-2 h-9"
-              value={l.hours || ""}
-              onChange={(e) => patch(i, { hours: Number(e.target.value) })}
-            />
-          </div>
-        </div>
-      ))}
-      <Button
-        type="button"
-        variant="outline"
-        onClick={() =>
-          set([...rows, { day, category: 0, hours: 1, project: s.project }])
-        }
-      >
-        Add entry
-      </Button>
-      <span>
-        {total}h total {total > 24 && "· Maximum 24h per day"}
-      </span>
-      <Button disabled={total > 24}>Save entries</Button>
-    </form>
-  );
-}
-
+const marks = {
+  Worked: CircleCheck,
+  "Weekend worked": CircleCheck,
+  Leave: Umbrella,
+  Pending: Clock3,
+  Holiday: CalendarDays,
+  WFH: House,
+  Weekend: null,
+  "Not filled": null,
+};
+type Kind = keyof typeof marks;
 function Timesheet() {
-  const { s, show } = useHome(),
+  const { s, show, log } = useHome(),
     { db, own } = useWork();
-  const [date, select] = useState(() => parseISO(demoDate)),
+  const today = useToday();
+  const [chosen, select] = useState<Date | null>(null),
     [view, set] = useState("Calendar");
-  const day = offset(date),
+  const date = chosen ?? today,
+    day = offset(date),
     rows = entries(s, day),
     start = startOfMonth(date),
     end = endOfMonth(date);
@@ -169,27 +75,97 @@ function Timesheet() {
   const month = eachDayOfInterval({ start, end }),
     logs = month.flatMap((d) => entries(s, offset(d))),
     total = sum(logs.map((l) => l.hours));
-  const weekTotal = sum(week.map((_, i) => logged(s, i)));
+  const first = startOfWeek(date, { weekStartsOn: 1 });
+  const weekTotal = sum(
+    Array.from({ length: 7 }, (_, i) => logged(s, offset(first) + i)),
+  );
+  function status(d: Date) {
+    const key = keyOf(d),
+      h = logged(s, offset(d)),
+      request = items.find(
+        (x) =>
+          x.date <= key &&
+          (x.end || x.date) >= key &&
+          ["Approved", "Pending"].includes(x.status),
+      );
+    const holiday =
+      db.holidays.find((x) => x.date === key)?.title ||
+      (key.endsWith("-12-25") ? "Christmas" : "");
+    const approved =
+      request?.status === "Approved" &&
+      request.category !== "WFH" &&
+      !isWeekend(d) &&
+      !holiday;
+    const kind: Kind = approved
+      ? "Leave"
+      : holiday
+        ? "Holiday"
+        : isWeekend(d)
+          ? h
+            ? "Weekend worked"
+            : "Weekend"
+          : request?.status === "Pending"
+            ? "Pending"
+            : request?.category === "WFH"
+              ? "WFH"
+              : h
+                ? "Worked"
+                : "Not filled";
+    const text =
+      kind === "Leave"
+        ? request?.amount === 0.5
+          ? "Half-day leave"
+          : "Leave"
+        : kind === "Holiday"
+          ? holiday
+          : kind;
+    return { kind, h, text, amount: approved ? (request?.amount ?? 1) : 0 };
+  }
+  const list = useRef<HTMLDivElement>(null);
+  function revealSelected() {
+    const panel = list.current,
+      row = panel?.querySelector<HTMLButtonElement>(
+        "button[aria-pressed=true]",
+      );
+    if (!panel || !row) return;
+    const top =
+      row.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    if (top < 0 || top + row.offsetHeight > panel.clientHeight)
+      panel.scrollTop += top - (panel.clientHeight - row.offsetHeight) / 2;
+  }
+  useEffect(() => {
+    if (view === "List") revealSelected();
+  }, [view, date]);
+  function openDay() {
+    log(day, (saved) =>
+      select(saved === offset(new Date()) ? null : dayDate(saved)),
+    );
+  }
+  const selected = status(date);
   const missing = month.filter(
     (d) =>
-      offset(d) >= -13 &&
-      offset(d) < 4 &&
-      !["Christmas", "Weekend", "Leave"].includes(tag(d, items)) &&
+      d < today &&
+      work(db, keyOf(d)) &&
+      status(d).amount !== 1 &&
+      status(d).kind !== "Holiday" &&
       !logged(s, offset(d)),
   ).length;
-  const leave = sum(
-    items
-      .filter((x) => x.status === "Approved")
-      .map((x) => leaveDays(db, x, format(date, "yyyy-MM"))),
-  );
+  const leave = sum(month.map((d) => status(d).amount));
   const summary = [
     "Month logged",
-    "This week",
+    isSameDay(first, startOfWeek(today, { weekStartsOn: 1 }))
+      ? "This week"
+      : "Selected week",
     "Approved leave",
     "Missing timesheets",
   ].map((title, i): [string, string] => [
     title,
-    [total + "h", weekTotal + "h / 40h", leave + " days", String(missing)][i],
+    [
+      total + "h",
+      weekTotal + "h / 40h",
+      leave + (leave === 1 ? " day" : " days"),
+      String(missing),
+    ][i],
   ]);
   const breakdown = ["Development", "Testing", "Meetings", "Other"].map(
     (title, i) => ({
@@ -219,7 +195,14 @@ function Timesheet() {
   return (
     <>
       <div className="work-heading">
-        <h1>Timesheets</h1>
+        <div>
+          <h1>Timesheets</h1>
+          <p>
+            <time dateTime={keyOf(today)}>
+              {format(today, "EEEE, d MMMM yyyy")}
+            </time>
+          </p>
+        </div>
         <div className="work-buttons">
           <Button
             variant="outline"
@@ -241,15 +224,7 @@ function Timesheet() {
             <ChartNoAxesColumn />
             Timesheet summary
           </Button>
-          <button
-            className="primary"
-            onClick={() =>
-              show(
-                "Log time · " + format(date, "d MMM"),
-                <TimeEntry day={day} />,
-              )
-            }
-          >
+          <button className="primary" onClick={openDay}>
             <Plus />
             Log time
           </button>
@@ -283,14 +258,20 @@ function Timesheet() {
             >
               <ChevronLeft />
             </button>
-            <h2>{title}</h2>
+            <h2 aria-live="polite">{title}</h2>
             <button
               aria-label="Next month"
               onClick={() => select(addMonths(date, 1))}
             >
               <ChevronRight />
             </button>
-            <button className="push" onClick={() => select(parseISO(demoDate))}>
+            <button
+              className="push"
+              onClick={() => {
+                select(null);
+                if (view === "List" && isSameDay(today, date)) revealSelected();
+              }}
+            >
               Today
             </button>
             <ViewTabs
@@ -306,43 +287,58 @@ function Timesheet() {
               ))}
             </div>
           )}
-          <div className={view === "Calendar" ? "month-days" : "month-list"}>
+          <div
+            key={title + view}
+            ref={list}
+            className={view === "Calendar" ? "month-days" : "month-list"}
+          >
             {(view === "Calendar" ? cells : month).map((d) => {
-              const h = logged(s, offset(d)),
-                kind = tag(d, items),
-                label = h ? h + "h" : kind === "Weekend" ? "" : kind;
+              const { kind, text, h } = status(d),
+                Icon = marks[kind],
+                current = isSameDay(d, today);
+              const label = [
+                format(d, "d MMMM yyyy"),
+                current ? "Today" : "",
+                text,
+                h ? h + "h" : "",
+              ]
+                .filter(Boolean)
+                .join(" · ");
               return (
                 <button
                   key={keyOf(d)}
-                  aria-label={format(d, "d MMMM yyyy") + " " + label}
-                  aria-pressed={keyOf(d) === keyOf(date)}
+                  data-kind={kind}
+                  title={label}
+                  aria-label={label}
+                  aria-current={current ? "date" : undefined}
+                  aria-pressed={isSameDay(d, date)}
                   data-out={d.getMonth() !== date.getMonth()}
-                  data-kind={
-                    h ? (isWeekend(d) ? "Weekend worked" : "Worked") : kind
+                  onClick={() =>
+                    isSameDay(d, date) ? openDay() : select(current ? null : d)
                   }
-                  onClick={() => select(d)}
                 >
                   <b>{format(d, view === "Calendar" ? "d" : "EEE, d MMM")}</b>
-                  <span>{label}</span>
+                  <span>
+                    {Icon && <Icon aria-hidden />}
+                    <small>
+                      {view === "List" ? text : !h && Icon ? kind : ""}
+                    </small>
+                    {h ? h + "h" : ""}
+                  </span>
                 </button>
               );
             })}
           </div>
           <div className="day-key">
-            {[
-              "Worked",
-              "Weekend worked",
-              "Leave",
-              "Pending",
-              "Holiday",
-              "Weekend",
-              "Not filled",
-            ].map((x) => (
-              <span key={x}>
-                <i data-kind={x === "Holiday" ? "Christmas" : x} />
-                {x}
-              </span>
-            ))}
+            {(Object.keys(marks) as Kind[]).map((x) => {
+              const Icon = marks[x];
+              return (
+                <span key={x} data-kind={x}>
+                  {Icon ? <Icon aria-hidden /> : <i />}
+                  {x}
+                </span>
+              );
+            })}
           </div>
         </section>
         <section className="time-panel">
@@ -369,8 +365,12 @@ function Timesheet() {
             </div>
           </div>
         </section>
-        <section className="time-panel">
-          <h2>{format(date, "EEE, d MMM")}</h2>
+        <section className="time-panel selected-day" key={keyOf(date)}>
+          <h2 aria-live="polite">
+            {isSameDay(date, today) ? "Today · " : ""}
+            {format(date, "EEE, d MMM")}{" "}
+            <small data-kind={selected.kind}>{selected.text}</small>
+          </h2>
           <div className="log-rows">
             {rows.map((x, i) => (
               <div key={i} className="time-line">
@@ -379,20 +379,12 @@ function Timesheet() {
                 <b>{x.hours}h</b>
               </div>
             ))}
-            {!rows.length && <p>{tag(date, items) || "No time logged"}</p>}
+            {!rows.length && <p>No time logged</p>}
           </div>
           <div className="time-line">
             Total<b>{logged(s, day)}h</b>
           </div>
-          <button
-            className="link"
-            onClick={() =>
-              show(
-                "Edit entries · " + format(date, "d MMM"),
-                <EntryEditor day={day} />,
-              )
-            }
-          >
+          <button className="link" onClick={openDay}>
             Edit entries <ArrowRight />
           </button>
         </section>
@@ -400,216 +392,10 @@ function Timesheet() {
     </>
   );
 }
-const duration = (m: number) =>
-  Math.floor(m / 60) + "h" + (m % 60 ? " " + (m % 60) + "m" : "");
-function AttendancePage({ go }: { go: (page: string) => void }) {
-  const { s } = useHome(),
-    { db, own } = useWork();
-  const [weekIndex, shift] = useState(0),
-    [filter, choose] = useState("All statuses"),
-    [now, tick] = useState(Date.now);
-  useEffect(() => {
-    if (!s.start || s.end) return;
-    const id = setInterval(() => tick(Date.now()), 10000);
-    return () => clearInterval(id);
-  }, [s.start, s.end]);
-  const items = requests(
-    db.requests.filter((x) => own(x) && x.category !== "Correction"),
-    s,
-  );
-  const rows = week.map((label, i) => {
-    const d = dayDate(i + weekIndex * 7),
-      today = keyOf(d) === demoDate,
-      kind = tag(d, items),
-      off =
-        today && s.day !== "Working"
-          ? s.day
-          : ["Leave", "Christmas"].includes(kind)
-            ? kind
-            : "";
-    const mins = off
-      ? 0
-      : today
-        ? s.start
-          ? Math.max(0, Math.floor(((s.end ?? now) - s.start) / 60000))
-          : 0
-        : [480, 540, 480, 420, 480][i];
-    const start = today
-      ? s.checkIn
-      : ["9:15 AM", "9:00 AM", "9:00 AM", "9:30 AM", "9:15 AM"][i];
-    const checked = !(today && !s.start) && !off;
-    const status =
-      off ||
-      (today && !s.start
-        ? "Not checked in"
-        : today && !s.end
-          ? "Working"
-          : mins < 480
-            ? "Short day"
-            : "Complete");
-    return {
-      day: format(d, "EEE d MMM"),
-      label,
-      location: checked ? (kind === "WFH" ? "WFH" : "Office") : "—",
-      in: checked ? start : "—",
-      out:
-        checked && (!today || s.end)
-          ? format(addMinutes(parse(start, "h:mm a", d), mins), "h:mm a")
-          : "—",
-      minutes: mins,
-      status,
-    };
-  });
-  const history = rows
-    .filter((x) => filter === "All statuses" || filter === x.status)
-    .reverse();
-  const max = Math.max(600, ...rows.map((x) => x.minutes)),
-    title =
-      format(dayDate(weekIndex * 7), "d MMM") +
-      " – " +
-      format(dayDate(weekIndex * 7 + 6), "d MMM yyyy");
-  return (
-    <>
-      <div className="work-heading">
-        <div>
-          <h1>Attendance</h1>
-          <p>Friday, 18 December 2026</p>
-        </div>
-        <Export
-          label="Export Excel"
-          title="Attendance"
-          data={history.map((x) => ({
-            Day: x.day,
-            Location: x.location,
-            CheckIn: x.in,
-            CheckOut: x.out,
-            Duration: duration(x.minutes),
-            Status: x.status,
-          }))}
-        />
-      </div>
-      <div className="att-pair">
-        <Attendance full />
-        <section className="time-panel">
-          <h2>
-            {weekIndex ? title : "This week"}
-            <span className="push">
-              {duration(sum(rows.map((x) => x.minutes)))} / 40h
-            </span>
-          </h2>
-          <div className="att-bars">
-            <i style={{ bottom: (480 / max) * 100 + "%" }} />
-            {rows.map((x) => (
-              <div
-                key={x.label}
-                style={{ height: (x.minutes / max) * 100 + "%" }}
-              >
-                <b>{duration(x.minutes)}</b>
-                <span>{x.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-      <section className="time-panel attendance-history">
-        <div className="time-tools">
-          <h2>Attendance history</h2>
-          <button
-            className="push"
-            aria-label="Previous week"
-            onClick={() => shift(weekIndex - 1)}
-          >
-            <ChevronLeft />
-          </button>
-          {title}
-          <button
-            disabled={!weekIndex}
-            aria-label="Next week"
-            onClick={() => shift(weekIndex + 1)}
-          >
-            <ChevronRight />
-          </button>
-          <button onClick={() => shift(0)}>This week</button>
-          <Pick
-            label="Attendance status"
-            value={filter}
-            options={[
-              "All statuses",
-              "Working",
-              "Short day",
-              "Complete",
-              "Not checked in",
-              "Leave",
-              "Christmas",
-              "Approved leave",
-              "Holiday",
-            ]}
-            onChange={choose}
-          />
-        </div>
-        <div className="history-lines">
-          <div className="att-row labels">
-            {[
-              "Day",
-              "Location",
-              "Check-in",
-              "Check-out",
-              "Duration",
-              "Status",
-            ].map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
-          {history.map((x) => (
-            <div
-              className="att-row"
-              key={x.day}
-              data-current={x.status === "Working"}
-            >
-              <b>{x.day}</b>
-              <span>
-                {x.location === "Office" ? <Building2 /> : <House />}
-                {x.location}
-              </span>
-              <span>{x.in}</span>
-              <span>{x.out}</span>
-              <span>{duration(x.minutes)}</span>
-              <span className="work-badge" data-status={x.status}>
-                {x.status}
-              </span>
-            </div>
-          ))}
-          {!history.length && <p>No matching days</p>}
-        </div>
-        <div className="time-tools">
-          <CircleCheck />
-          {rows.some((x) => x.status === "Not checked in")
-            ? "Missing check-in"
-            : "No missing check-ins · No missing check-outs"}
-          <button className="link push" onClick={() => go("Timesheets")}>
-            View timesheets <ArrowRight />
-          </button>
-        </div>
-      </section>
-    </>
-  );
-}
-export function TimePages({
-  page,
-  go,
-}: {
-  page: string;
-  go: (x: string) => void;
-}) {
+export function TimePages({ page }: { page: string }) {
   return (
     <div className="employee-work time-page">
-      {page === "Timesheets" ? (
-        <Timesheet />
-      ) : page === "Attendance" ? (
-        <AttendancePage go={go} />
-      ) : (
-        <TimeOff />
-      )}
+      {page === "Timesheets" ? <Timesheet /> : <TimeOff />}
     </div>
   );
 }

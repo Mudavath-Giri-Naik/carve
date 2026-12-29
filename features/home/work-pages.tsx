@@ -10,21 +10,11 @@ import {
 import { Pick } from "@/components/shared/picker";
 import { ViewTabs } from "@/components/shared/movement";
 import { useHome, Meter, Details } from "./shared";
-import { projects, people, stats, pct, allocations } from "./model";
+import { goals, projects, people, stats, pct, allocations } from "./model";
 import { TaskBoard } from "./task-board";
 import { ActionPage } from "./action-page";
 import { Mark, Find, Badge, WorkTabs } from "./work-ui";
 import "./work-pages.css";
-const goals = [
-  [
-    "Authentication flow",
-    "Profile settings",
-    "Dashboard layout",
-    "API integration",
-  ],
-  ["Checkout experience", "Payment methods", "Cart summary"],
-  ["Report delivery", "Dashboard filters"],
-];
 const shared = [
   "Release checks",
   "Accessibility audit",

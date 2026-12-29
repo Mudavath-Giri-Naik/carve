@@ -8,6 +8,7 @@ test("Employee home keeps the linked demo consistent across screen sizes", async
   p.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
+  await p.clock.setFixedTime(new Date(2026, 11, 18, 13));
   await p.addInitScript(() =>
     sessionStorage.setItem(
       "carve.v1",
@@ -28,10 +29,11 @@ test("Employee home keeps the linked demo consistent across screen sizes", async
   await p.reload();
   await expect(p.getByText("Checked out")).toBeVisible({ timeout: 15000 });
   await p.locator(".priority").first().click();
-  await button("Save time").click();
+  await button("Add entry").click();
+  await button("Save timesheet").click();
   const tab = async (name: string) =>
     p.getByRole("tab", { name, exact: true }).click();
-  await expect(p.getByText("39h / 40h")).toBeVisible();
+  await expect(p.getByText("39h / 40h", { exact: true })).toBeVisible();
   await button("View project").click();
   for (const t of ["My time by category · 81h", "Team time by category · 641h"])
     await expect(p.getByText(t, { exact: false }).first()).toBeVisible();

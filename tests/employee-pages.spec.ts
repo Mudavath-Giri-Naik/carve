@@ -5,6 +5,7 @@ test("employee sidebar destinations, connected records and mobile layout", async
   test.setTimeout(180000);
   const errors: string[] = [];
   p.on("pageerror", (e) => errors.push(e.message));
+  await p.clock.setFixedTime(new Date(2026, 11, 18, 13));
   await p.addInitScript(() =>
     sessionStorage.setItem(
       "carve.v1",
@@ -33,7 +34,7 @@ test("employee sidebar destinations, connected records and mobile layout", async
     "Settings",
   ]) {
     await nav(name);
-    await expect(p.locator("main h1")).toHaveText(name);
+    await expect(p.locator("main h1")).toHaveText(name === "Attendance" ? "Attendance report" : name);
     for (const width of [1366, 390, 320]) {
       await p.setViewportSize({ width, height: width === 1366 ? 768 : 844 });
       await p.emulateMedia({ colorScheme: width === 390 ? "dark" : "light" });
@@ -72,7 +73,8 @@ test("employee sidebar destinations, connected records and mobile layout", async
   ).toBeVisible();
   await nav("Timesheets");
   await button("Log time").click();
-  await button("Save time").click();
+  await button("Add entry").click();
+  await button("Save timesheet").click();
   await expect(
     p.locator("main").getByText("39h", { exact: true }),
   ).toBeVisible();

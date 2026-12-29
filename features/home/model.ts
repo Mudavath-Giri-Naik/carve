@@ -67,6 +67,16 @@ export const projects = [
     ],
   },
 ];
+export const goals = [
+  [
+    "Authentication flow",
+    "Profile settings",
+    "Dashboard layout",
+    "API integration",
+  ],
+  ["Checkout experience", "Payment methods", "Cart summary"],
+  ["Report delivery", "Dashboard filters"],
+];
 export const taskData = [
   [
     "AP-121",
@@ -268,31 +278,39 @@ export function fiscal(previous: boolean, delta: number) {
   });
 }
 export type Log = {
+  iteration?: string;
+  goal?: string;
+  description?: string;
   title?: string;
   day: number;
   project: number;
   category: number;
   hours: number;
 };
-export type HomeState = {
+export type Punch = {
+  start: number | null;
+  end: number | null;
+  day: string;
+  checkIn: string;
+};
+export type HomeState = Punch & {
+  attendanceDate?: string;
+  punches?: Record<string, Punch>;
   hiddenDays?: number[];
   cancelledSamples?: string[];
   followUps?: FollowUp[];
   actionStates?: Record<string, string>;
   taskStates?: Record<string, string>;
   comments?: Record<string, string[]>;
-  checkIn: string;
-  start: number | null;
-  end: number | null;
+
   logs: Log[];
   done: string[];
   read: string[];
   project: number;
   sprint: number;
   rail: boolean;
-  info?: Record<string,string>;
+  info?: Record<string, string>;
   unpinned?: string[];
-  day: string;
 };
 export const initial = (): HomeState => ({
   checkIn: "9:15 AM",
@@ -310,7 +328,14 @@ export function basic(day: number): Log[] {
   if (day < -13 || day > 4 || [5, 6].includes((day + 14) % 7)) return [];
   if (day === 4)
     return [
-      { day, project: 0, category: 0, hours: 4, title: "Login API" },
+      {
+        day,
+        project: 0,
+        category: 0,
+        hours: 4,
+        title: "Login API",
+        description: "Added token validation and tested expired sessions.",
+      },
       { day, project: 1, category: 0, hours: 2, title: "Checkout form" },
     ];
   const hours = baseline[day] ?? 8;

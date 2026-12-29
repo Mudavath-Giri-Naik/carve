@@ -1,3 +1,4 @@
+import { AttendanceReport } from "./attendance-report";
 import { MyInfo } from "./my-info";
 import { Insights } from "./reports";
 import { ArrowLeft } from "lucide-react";
@@ -12,11 +13,12 @@ export const pageSlug = (label: string) =>
 type Go = (label: string) => void;
 export function EmployeePage({ page, go }: { page: string; go: Go }) {
   const { p } = useWork();
+  if (page === "Attendance") return <AttendanceReport />;
   if (page === "My Info") return <MyInfo />;
   if (["My Projects", "My Tasks", "Action Items"].includes(page))
     return <WorkPages page={page} go={go} />;
-  if (["Attendance", "Timesheets", "Leaves & WFH"].includes(page))
-    return <TimePages page={page} go={go} />;
+  if (["Timesheets", "Leaves & WFH"].includes(page))
+    return <TimePages page={page} />;
   if (
     [
       "Recognition",

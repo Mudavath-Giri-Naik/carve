@@ -1,0 +1,567 @@
+.daily-sheet[data-slot="sheet-content"] {
+  --dt-bg: #f8fafd;
+  --dt-card: #fff;
+  --dt-ink: #15223a;
+  --dt-muted: #55657e;
+  --dt-border: #ccd6e4;
+  --dt-focus: #006fe5;
+  --dt-green: #05734f;
+  --dt-amber: #a15b00;
+  --dt-pink: #b51366;
+  --dt-pad: clamp(14px, 1.5vw, 24px);
+  width: min(100vw, clamp(700px, 57vw, 925px));
+  max-width: 100vw;
+  background: var(--dt-bg);
+  color: var(--dt-ink);
+  border-color: var(--dt-border);
+  font-size: clamp(13px, 0.94vw, 15px);
+  line-height: 1.4;
+  gap: 0;
+  height: 100dvh;
+  font-variant-numeric: tabular-nums;
+  button,
+  label.dt-outline {
+    cursor: pointer;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 5px;
+    min-height: 32px;
+    border-radius: 7px;
+    transition:
+      background 0.18s,
+      border-color 0.18s,
+      transform 0.18s;
+  }
+  button:hover {
+    background: color-mix(in srgb, var(--dt-focus) 9%, transparent);
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+  button:focus-visible,
+  label.dt-outline:focus-within,
+  textarea:focus,
+  input:focus-visible {
+    outline: 2px solid var(--dt-focus);
+    outline-offset: 1px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+  }
+  strong,
+  h3,
+  b {
+    font-weight: 560;
+  }
+  h3 {
+    font-size: 1.12em;
+  }
+  .dt-flex,
+  .dt-outline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .dt-outline {
+    border: 1px solid var(--dt-border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--dt-card);
+  }
+  .dt-push {
+    margin-left: auto;
+  }
+  .dt-heading,
+  footer {
+    padding: 12px var(--dt-pad);
+    flex: none;
+  }
+  .dt-heading > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .dt-heading h2 {
+    outline: none;
+    font-size: 1.42em;
+    letter-spacing: -0.02em;
+    font-weight: 590;
+  }
+  .dt-heading button:last-child svg {
+    width: 21px;
+    height: 21px;
+  }
+  .dt-body {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    min-height: 0;
+    flex: 1;
+    padding: 2px var(--dt-pad) 18px;
+  }
+  .dt-date {
+    margin-bottom: 13px;
+  }
+  .dt-date label {
+    position: relative;
+    font-weight: 540;
+    font-size: 1.05em;
+    justify-content: center;
+    min-width: 216px;
+  }
+  .dt-date input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    cursor: pointer;
+  }
+  .dt-date button:last-child {
+    margin-left: 12px;
+    position: relative;
+    padding-inline: 18px;
+  }
+  .dt-date button:last-child:before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    width: 1px;
+    height: 85%;
+    background: var(--dt-border);
+  }
+  section {
+    border: 1px solid var(--dt-border);
+    background: var(--dt-card);
+    border-radius: 10px;
+  }
+  .dt-week {
+    padding: 12px;
+  }
+  .dt-progress {
+    height: 6px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--dt-muted) 28%, transparent);
+    margin: 9px 0 13px;
+  }
+  .dt-progress div {
+    background: var(--dt-focus);
+    height: 100%;
+    border-radius: inherit;
+  }
+  .dt-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .dt-days button {
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--dt-border);
+    background: var(--dt-bg);
+    padding: 6px 1px;
+    font-size: 0.93em;
+  }
+  .dt-days b {
+    font-size: 1.3em;
+  }
+  .dt-days button[data-kind="worked"] {
+    --tint: var(--dt-green);
+  }
+  .dt-days button[data-kind="leave"] {
+    --tint: var(--dt-pink);
+  }
+  .dt-days button[data-kind="weekend"] {
+    --tint: var(--dt-muted);
+  }
+  .dt-days button[data-kind]:not([data-kind=""]) {
+    background: color-mix(in srgb, var(--tint) 12%, var(--dt-card));
+    border-color: color-mix(in srgb, var(--tint) 45%, var(--dt-card));
+  }
+  .dt-days button[data-kind="worked"] span:before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dt-green);
+    margin-right: 5px;
+  }
+  .dt-days button[aria-current="date"] b {
+    color: var(--dt-focus);
+  }
+  .dt-days button[aria-pressed="true"],
+  .dt-days button:hover {
+    box-shadow: inset 0 0 0 1px var(--dt-focus);
+    border-color: var(--dt-focus) !important;
+    background: color-mix(
+      in srgb,
+      var(--dt-focus) 13%,
+      var(--dt-card)
+    ) !important;
+  }
+  .dt-summary {
+    margin-top: 12px;
+    border-top: 1px solid var(--dt-border);
+    padding-top: 9px;
+    display: grid;
+    gap: 5px;
+  }
+  .dt-subhead {
+    margin: 14px 0 10px;
+  }
+  .dt-subhead h3 {
+    font-size: 1.23em;
+  }
+  .dt-cards {
+    display: grid;
+    gap: 10px;
+    animation: daily-in 0.22s ease-out;
+  }
+  .dt-cards section {
+    padding: 4px 10px;
+    scroll-margin: 8px;
+  }
+  .dt-row {
+    gap: 4px;
+  }
+  .dt-row button:first-child {
+    flex: 1;
+    justify-content: flex-start;
+    min-width: 0;
+    font-size: 1.07em;
+    gap: 10px;
+    text-align: left;
+  }
+  .dt-row button:first-child svg {
+    transition: transform 0.22s;
+  }
+  .dt-row [aria-expanded="false"] svg {
+    transform: rotate(-90deg);
+  }
+  .dt-row strong,
+  .dt-row small {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dt-row span,
+  .dt-row small,
+  .dt-total small {
+    color: var(--dt-muted);
+    font-size: 0.93em;
+  }
+  .dt-row em {
+    font-size: 11px;
+    border-radius: 6px;
+    color: var(--dt-amber);
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    padding: 2px 6px;
+    font-style: normal;
+  }
+  .dt-fields {
+    display: grid;
+    gap: 10px;
+    padding: 4px 5px 10px;
+    font-size: 13px;
+  }
+  .dt-three,
+  .dt-two {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dt-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dt-fields [data-picker],
+  .dt-fields input,
+  .dt-fields textarea {
+    background: var(--dt-bg);
+    color: var(--dt-ink);
+    padding: 7px 10px;
+    width: 100%;
+    font-weight: 420;
+    font-size: 14px;
+    border-radius: 7px;
+    max-width: none;
+    border: 1px solid var(--dt-border);
+    margin-top: 4px;
+    box-shadow: none;
+    height: 35px;
+  }
+  .dt-fields [data-picker] {
+    justify-content: space-between;
+  }
+  .dt-fields textarea {
+    height: 54px;
+    resize: vertical;
+    display: block;
+  }
+  .dt-fields label > span {
+    display: block;
+    position: relative;
+  }
+  .dt-fields label > span svg {
+    position: absolute;
+    left: 10px;
+    top: 13px;
+  }
+  .dt-fields input {
+    padding-left: 35px;
+  }
+  .dt-fields input:read-only {
+    opacity: 0.7;
+    background: color-mix(in srgb, var(--dt-muted) 12%, transparent);
+  }
+  .dt-fields input[aria-invalid="true"] {
+    border-color: #e34f5c;
+  }
+  [role="alert"],
+  .dt-error {
+    color: var(--dt-pink);
+  }
+  footer {
+    flex-wrap: wrap;
+    border-top: 1px solid var(--dt-border);
+    background: var(--dt-card);
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 24px #00000008;
+  }
+  .dt-total {
+    font-weight: 550;
+    font-size: 1.06em;
+  }
+  .dt-total small {
+    font-weight: 420;
+    border-left: 1px solid var(--dt-border);
+    padding-left: 10px;
+    margin-left: 9px;
+  }
+  footer button {
+    padding: 8px 15px;
+    min-height: 38px;
+    font-weight: 500;
+  }
+  .dt-save,
+  .dt-save:hover {
+    color: #fff;
+    background: #0577ed;
+  }
+  .dt-save:hover {
+    background: #0463cf;
+  }
+  .dt-error {
+    order: -1;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+}
+.dark .daily-sheet[data-slot="sheet-content"] {
+  --dt-bg: #101319;
+  --dt-card: #15191f;
+  --dt-ink: #f1f6ff;
+  --dt-muted: #b3bed0;
+  --dt-border: #3d4756;
+  --dt-focus: #24dbee;
+  --dt-green: #48e7a1;
+  --dt-amber: #ffce50;
+  --dt-pink: #ff90c4;
+}
+@keyframes daily-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+}
+@media (max-height: 790px) and (min-width: 641px) {
+  .daily-sheet[data-slot="sheet-content"] {
+    .dt-heading,
+    footer {
+      padding-block: 9px;
+    }
+    .dt-week {
+      padding: 8px 12px;
+    }
+    .dt-days button {
+      padding: 3px 0;
+      gap: 0;
+    }
+    .dt-progress {
+      margin: 6px 0 9px;
+    }
+    .dt-fields {
+      gap: 7px;
+    }
+    .dt-fields [data-picker],
+    .dt-fields input {
+      height: 32px;
+      margin-top: 2px;
+    }
+    .dt-fields textarea {
+      height: 46px;
+    }
+    .dt-subhead {
+      margin: 9px 0;
+    }
+    .dt-date {
+      margin-bottom: 9px;
+    }
+  }
+}
+@media (max-width: 640px) {
+  .daily-sheet[data-slot="sheet-content"] {
+    --dt-pad: 12px;
+    border: 0;
+    .dt-heading {
+      gap: 6px;
+      padding-block: 8px;
+    }
+    .dt-heading h2 {
+      font-size: 17px;
+    }
+    .dt-heading > svg {
+      width: 20px;
+    }
+    .dt-heading .dt-outline span,
+    .dt-heading .dt-outline svg:last-child {
+      display: none;
+    }
+    .dt-heading button {
+      width: 36px;
+      height: 36px;
+    }
+    .dt-date {
+      gap: 5px;
+    }
+    .dt-date .dt-outline,
+    .dt-date button:last-child {
+      padding: 6px;
+      margin: 0;
+      min-height: 36px;
+    }
+    .dt-date button:last-child:before {
+      display: none;
+    }
+    .dt-date label {
+      min-width: 0;
+      flex: 1;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .dt-week {
+      padding: 8px;
+    }
+    .dt-days {
+      gap: 3px;
+    }
+    .dt-days button {
+      font-size: 11px;
+    }
+    .dt-days button[data-kind="worked"] span:before {
+      display: none;
+    }
+    .dt-days span {
+      font-size: 10px;
+    }
+    .dt-progress {
+      margin: 7px 0 9px;
+    }
+    .dt-three {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 9px;
+    }
+    .dt-three > div:last-child {
+      grid-column: span 2;
+    }
+
+    .dt-three + .dt-two {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .dt-fields {
+      padding: 6px 1px 10px;
+      gap: 9px;
+    }
+    .dt-fields [data-picker],
+    .dt-fields input,
+    .dt-fields textarea {
+      font-size: 16px;
+      height: 40px;
+    }
+    .dt-fields [data-picker] {
+      font-size: 14px;
+    }
+    .dt-fields label > span svg {
+      top: 15px;
+    }
+    .dt-fields textarea {
+      height: 72px;
+    }
+    .dt-row button:first-child {
+      gap: 6px;
+      font-size: 13px;
+    }
+    .dt-row small {
+      font-size: 0;
+      flex: none;
+    }
+    .dt-row small:after {
+      content: attr(data-time);
+      font-size: 11px;
+    }
+    .dt-row button {
+      height: 38px;
+    }
+    .dt-cards section {
+      padding-inline: 7px;
+    }
+    .dt-total {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    footer {
+      gap: 8px;
+      padding-top: 10px;
+    }
+    footer button {
+      flex: 1;
+      padding: 8px 4px;
+      height: 41px;
+    }
+    footer .dt-save {
+      flex: 1.6;
+    }
+    footer .dt-error {
+      flex-basis: 100%;
+      height: auto;
+    }
+  }
+}
+@media (max-width: 370px) {
+  .daily-sheet .dt-date label svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-sheet[data-slot="sheet-content"],
+  .daily-sheet .dt-cards {
+    animation: none;
+  }
+  .daily-sheet * {
+    transition: none !important;
+  }
+}

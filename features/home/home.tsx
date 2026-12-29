@@ -63,17 +63,19 @@ import {
   taskProjects,
   taskData,
   actionRows,
-  week,
-  demoDate,
   type HomeState,
 } from "./model";
 import { EmployeePage, pageSlug } from "./pages";
-import { Today, TimeEntry } from "./today";
+import { DailyDrawer, type DayRequest } from "./daily-drawer";
+import { Today } from "./today";
 import { Performance, MonthSummary } from "./performance";
 import { ProjectPerformance } from "./projects";
 import { Tabs } from "radix-ui";
 import { motion } from "motion/react";
 import "./home.css";
+import { useToday } from "./use-today";
+import { keyOf, offset } from "./time-data";
+import { format } from "date-fns";
 const groups = [
   [
     "Workspace",
@@ -135,6 +137,7 @@ function load(key: string): HomeState {
   return cache.get(key) ?? initial();
 }
 export function EmployeeHome({ open }: { open: (title: string) => void }) {
+  const today = useToday();
   const { db, p, save, q } = useWork(),
     key = "carve.home.1." + p.id,
     router = useRouter();
@@ -153,6 +156,27 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
     [mobile, drawer] = useState(false),
     [search, find] = useState(false),
     [query, type] = useState("");
+  const dateKey = keyOf(today);
+  if (s.attendanceDate !== dateKey) {
+    const { start, end, checkIn, day } = s;
+    const previous =
+      s.attendanceDate ??
+      (start && start < today.getTime() - 86400000
+        ? keyOf(new Date(start))
+        : dateKey);
+    set(
+      previous === dateKey
+        ? { ...s, attendanceDate: dateKey }
+        : {
+            ...s,
+            attendanceDate: dateKey,
+            punches: { ...s.punches, [previous]: { start, end, checkIn, day } },
+            day: "Working",
+            start: null,
+            end: null,
+          },
+    );
+  }
   const [tab, change] = useState("Overview");
   const [narrow, resize] = useState(() => innerWidth < 1200);
   useEffect(() => {
@@ -212,14 +236,12 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
     "Leave approved",
   ];
   const unread = notices.filter((x) => !s.read.includes(x));
-  function log(day: number) {
-    show(
-      week[day] + " · " + (14 + day) + " Dec · Timesheet",
-      <TimeEntry day={day} />,
-    );
+  const [request, openTime] = useState<DayRequest | null>(null);
+  function log(day: number, onSaved?: (day: number) => void) {
+    openTime({ day, onSaved });
   }
   function action(title: string) {
-    if (title === priorities[0]) return log(3);
+    if (title === priorities[0]) return log(offset(today) - 1);
     const index = tasks.indexOf(title),
       project = index < 0 ? 0 : taskProjects[index];
     show(
@@ -413,8 +435,13 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
       ? ["Talk to CARVE"]
       : []),
   ];
-  const page = q("page")
-    ? (available.find((t) => pageSlug(t) === q("page")) ?? "Unavailable")
+  const requested = q("page");
+  const slug =
+    requested === "attendance-report" || requested === "attendance-details"
+      ? "attendance"
+      : requested;
+  const page = slug
+    ? (available.find((t) => pageSlug(t) === slug) ?? "Unavailable")
     : "Home";
   const sidebar = (
     <EmployeeSidebar
@@ -445,7 +472,7 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
     ]),
   ];
   return (
-    <HomeContext.Provider value={{ s, update, show, close, action, log }}>
+    <HomeContext.Provider value={{ s, update, show, close, action, log, go }}>
       <div className="employee-home" data-rail={compact}>
         <aside>
           {sidebar}
@@ -473,7 +500,7 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
                   Workspace　/　
                 </span>
               )}
-              {["Timesheets", "Attendance", "Leaves & WFH"].includes(page) && (
+              {["Timesheets", "Leaves & WFH"].includes(page) && (
                 <span className="hidden md:inline text-muted-foreground font-normal">
                   Time & Attendance　/　
                 </span>
@@ -493,7 +520,16 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
                   Profile　/　
                 </span>
               )}
-              {page}
+              {page === "Attendance" ? (
+                <>
+                  <span className="hidden md:inline text-muted-foreground font-normal">
+                    Time & Attendance　/　Attendance　/　
+                  </span>
+                  Report
+                </>
+              ) : (
+                page
+              )}
             </strong>
 
             <button
@@ -585,7 +621,9 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
                       Good afternoon,{" "}
                       {s.info?.["Preferred name"] || name.split(" ")[0]} <Sun />
                     </h1>
-                    <time dateTime={demoDate}>Friday, 18 December 2026</time>
+                    <time dateTime={keyOf(today)}>
+                      {format(today, "EEEE, d MMMM yyyy")}
+                    </time>
                   </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -662,6 +700,7 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
           </main>
         </div>
       </div>
+      <DailyDrawer request={request} close={() => openTime(null)} />
       <Sheet open={mobile} onOpenChange={drawer}>
         <SheetContent
           side="left"

@@ -19,6 +19,7 @@ export const dayDate = (i: number) => addDays(monday, i);
 export const keyOf = (date: Date) => format(date, "yyyy-MM-dd");
 export const offset = (date: Date) => differenceInCalendarDays(date, monday);
 export const samples: Entry[] = [
+  ["22", "Annual", "Winter break", "Approved"],
   ["24", "Annual", "Family event", "Pending"],
   ["16", "WFH", "Home appointment", "Approved"],
   ["09", "WFH", "Remote work", "Approved"],

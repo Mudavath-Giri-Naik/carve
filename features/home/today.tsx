@@ -1,88 +1,22 @@
 import { useEffect, useState } from "react";
 import {
   CalendarDays,
+  ChartNoAxesColumn,
+  Settings2,
   CodeXml,
   TriangleAlert,
   ChevronRight,
   CheckCircle2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { logged, entries } from "./time-data";
-import { baseline, priorities, sum, week, categories, projects } from "./model";
+import { useToday } from "./use-today";
+import { format, startOfWeek } from "date-fns";
+import { logged, offset } from "./time-data";
+import { priorities, sum, week } from "./model";
 import { Ring, Details, useHome } from "./shared";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Pick } from "@/components/shared/picker";
-export function TimeEntry({ day }: { day: number }) {
-  const { s, update, close } = useHome();
-  const [project, set] = useState(s.project),
-    [cat, choose] = useState(0);
-  const total = logged(s, day);
-  return (
-    <form
-      className="grid gap-4"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const hours = Number(new FormData(e.currentTarget).get("hours"));
-        const resolved = day === 3 && total + hours >= 8 ? [priorities[0]] : [];
-        update({
-          logs: [...s.logs, { day, project, category: cat, hours }],
-          done: [...s.done, ...resolved],
-          read: [...s.read, ...resolved],
-        });
-        close();
-      }}
-    >
-      <Details
-        rows={[
-          ["Logged", total + "h"],
-          ["Daily target", "8h"],
-          ...entries(s, day).map((x, i): [string, string] => [
-            projects[x.project].name +
-              " · " +
-              categories[x.category] +
-              " #" +
-              (i + 1),
-            x.hours + "h",
-          ]),
-        ]}
-      />
-      <Pick
-        label="Log project"
-        value={projects[project].name}
-        options={projects.map((p) => p.name)}
-        onChange={(v) => set(projects.findIndex((p) => p.name === v))}
-      />
-      <Pick
-        label="Time category"
-        value={categories[cat]}
-        options={categories}
-        onChange={(v) => choose(categories.indexOf(v))}
-      />
-      {total < 24 ? (
-        <>
-          <label>
-            Additional hours
-            <Input
-              required
-              name="hours"
-              type="number"
-              min=".25"
-              max={24 - total}
-              step=".25"
-              defaultValue={Math.min(1, 24 - total)}
-            />
-          </label>
-          <Button>Save time</Button>
-        </>
-      ) : (
-        <p>Day fully logged</p>
-      )}
-    </form>
-  );
-}
-export function Attendance({ full = false }: { full?: boolean }) {
-  const { s, update, show, close } = useHome();
+function Attendance() {
+  const { s, update, show, close, go } = useHome();
   const [now, tick] = useState(Date.now);
   useEffect(() => {
     if (!s.start || s.end) return;
@@ -104,17 +38,16 @@ export function Attendance({ full = false }: { full?: boolean }) {
         : s.start
           ? "Working"
           : "Not checked in";
-  function report() {
+  function preview() {
     show(
-      "Attendance report",
+      "Demo attendance",
       <>
         <Details
           rows={[
-            ["18 December", status],
+            [format(new Date(), "d MMMM"), status],
             ["Attendance", duration(seconds)],
             ["Target", "08:00:00"],
             ["Remaining", duration(Math.max(0, 28800 - seconds))],
-            ["Mon – Thu", "32h attended"],
           ]}
         />
         <p className="text-sm text-muted-foreground">
@@ -144,14 +77,28 @@ export function Attendance({ full = false }: { full?: boolean }) {
   return (
     <article>
       <h3>
-        {full ? "Today" : "Attendance"} <span className="status">{status}</span>
-        {full && s.start && <small className="location">Office</small>}
+        Attendance <span className="status">{status}</span>
+        <button
+          className="push"
+          aria-label="Demo attendance"
+          title="Demo attendance"
+          onClick={preview}
+        >
+          <Settings2 />
+        </button>
+        <button
+          className="link report-shortcut"
+          aria-label="Attendance report"
+          title="Attendance report"
+          onClick={() => go("Attendance")}
+        >
+          <ChartNoAxesColumn /> Attendance report
+        </button>
       </h3>
       <div className="clock">
         <Ring used={seconds} total={28800} />
         <div>
           <b role="timer">{duration(seconds)}</b>
-          {full && s.start && <p>Checked in at {s.checkIn}</p>}
           <div>
             {s.start && !s.end
               ? Math.floor(Math.max(0, 28800 - seconds) / 3600) +
@@ -170,8 +117,8 @@ export function Attendance({ full = false }: { full?: boolean }) {
                         "Check out?",
                         <>
                           <p>
-                            Save {duration(seconds)} of attendance for Friday,
-                            18 December?
+                            Save {duration(seconds)} of attendance for{" "}
+                            {format(new Date(), "EEEE, d MMMM")}?
                           </p>
                           <Button
                             onClick={() => {
@@ -183,22 +130,15 @@ export function Attendance({ full = false }: { full?: boolean }) {
                           </Button>
                         </>,
                       )
-                    : update({ start: Date.now(), checkIn: "3:30 PM" })
+                    : update({
+                        start: Date.now(),
+                        checkIn: format(new Date(), "h:mm a"),
+                      })
                 }
               >
                 {s.start ? "Check out" : "Check in"}
               </button>
             )}
-            <button
-              className={
-                !full && s.day === "Working" && !s.end
-                  ? "link sr-only focus:not-sr-only"
-                  : "link"
-              }
-              onClick={report}
-            >
-              Attendance report
-            </button>
           </div>
         </div>
       </div>
@@ -207,13 +147,10 @@ export function Attendance({ full = false }: { full?: boolean }) {
 }
 export function Today() {
   const { s, action, log } = useHome(),
-    values = baseline.map(
-      (n, i) =>
-        (s.hiddenDays?.includes(i) ? 0 : n) +
-        sum(s.logs.filter((x) => x.day === i).map((x) => x.hours)),
-    ),
+    first = offset(startOfWeek(useToday(), { weekStartsOn: 1 })),
+    values = week.map((_, i) => logged(s, first + i)),
     max = Math.max(10, ...values),
-    total = sum(values);
+    total = sum(values) + logged(s, first + 5) + logged(s, first + 6);
   return (
     <div className="today">
       <Attendance />
@@ -238,7 +175,7 @@ export function Today() {
                 Math.max(0, 8 - v) +
                 "h remaining"
               }
-              onClick={() => log(i)}
+              onClick={() => log(first + i)}
             >
               <motion.i
                 initial={{ height: 0 }}

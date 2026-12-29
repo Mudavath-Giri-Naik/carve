@@ -7,8 +7,9 @@ export const HomeContext = createContext<{
   update: (patch: Partial<HomeState>) => void;
   show: Preview;
   close: () => void;
+  go: (label: string) => void;
   action: (title: string) => void;
-  log: (day: number) => void;
+  log: (day: number, onSaved?: (day: number) => void) => void;
 }>(null!);
 export const useHome = () => useContext(HomeContext);
 export function Ring({

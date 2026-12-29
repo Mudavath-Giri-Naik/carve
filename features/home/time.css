@@ -116,19 +116,19 @@
     border-style: dashed !important;
   }
   [data-kind="Leave"] {
-    --tint: #11b18c;
+    --tint: var(--leave);
   }
   [data-kind="Pending"] {
     --tint: var(--amber);
   }
-  [data-kind="Christmas"] {
+  [data-kind="Holiday"] {
     --tint: var(--purple);
   }
   [data-kind="Weekend"] {
     --tint: var(--mut);
   }
   .month-days button[data-kind]:not([data-kind=""]),
-  .day-key i[data-kind] {
+  .day-key span[data-kind] i {
     background: color-mix(in srgb, var(--tint, var(--line)) 12%, var(--card));
     border-color: color-mix(in srgb, var(--tint, var(--mut)) 36%, var(--card));
   }
@@ -655,17 +655,208 @@
   --purple: #dcc1fc;
 }
 
-@media (max-width: 600px) {
+.employee-home .time-page {
+  --leave: #b31366;
+  --remote: #075bc0;
+  [data-kind="WFH"] {
+    --tint: var(--remote);
+  }
+  .month-days button,
+  .month-list button {
+    position: relative;
+    transition:
+      background 0.2s,
+      box-shadow 0.2s,
+      transform 0.18s;
+    border-radius: 8px;
+  }
+  .month-days button[data-kind="Leave"][data-kind] {
+    background:
+      repeating-linear-gradient(
+        135deg,
+        transparent 0 6px,
+        color-mix(in srgb, var(--leave) 9%, transparent) 6px 9px
+      ),
+      color-mix(in srgb, var(--leave) 14%, var(--card));
+    border-color: var(--leave);
+  }
+  .month-days button[data-kind="Not filled"][data-kind] {
+    background: var(--card);
+    border-color: var(--line);
+  }
+  .month-days button[data-kind="Weekend worked"] {
+    border-style: dashed !important;
+  }
+  .month-days button b,
+  .month-list button b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 530;
+    line-height: 1.25;
+  }
+  .month-days button[aria-current="date"] b,
+  .month-list button[aria-current="date"] b {
+    background: #0667e8;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 6px;
+  }
+  .month-days button span,
+  .month-list button span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--tint, var(--mut));
+    font-weight: 540;
+    font-size: 12px;
+  }
+  .month-days span small,
+  .month-list span small {
+    color: inherit;
+    font-size: inherit;
+  }
+  .month-days span small:empty {
+    display: none;
+  }
+  .month-days span svg,
+  .month-list span svg,
+  .day-key svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
+  }
+  .day-key svg {
+    color: var(--tint);
+  }
+  .day-key span:nth-child(2) svg {
+    stroke-dasharray: 4 2;
+  }
+  .day-key {
+    gap: 6px 9px;
+    justify-content: center;
+  }
+  .month-panel {
+    container-type: inline-size;
+  }
+  .selected-day h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .selected-day h2 small {
+    margin-left: auto;
+    padding: 4px 8px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: var(--tint, var(--mut));
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .month-days,
+  .month-list,
+  .selected-day,
+  .time-donut {
+    animation: calendar-in 0.25s ease-out;
+  }
+  .month-days button:active {
+    transform: scale(0.95);
+  }
+}
+.dark .employee-home .time-page {
+  --leave: #ff8fc8;
+  --remote: #88bcff;
+}
+@keyframes calendar-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+}
+@container (max-width:660px) {
+  .employee-home .time-page .month-days button span small {
+    display: none;
+  }
+  .employee-home .time-page .month-days button {
+    padding: 4px 5px;
+  }
+}
+@container (max-width:400px) {
+  .employee-home .time-page .month-days button span {
+    font-size: 10px;
+    overflow: visible;
+    gap: 0;
+  }
+  .employee-home .time-page .month-days button span svg {
+    position: absolute;
+    top: 5px;
+    right: 3px;
+    width: 11px;
+    height: 11px;
+  }
+  .employee-home .time-page .month-days button {
+    padding: 4px 2px;
+  }
+  .employee-home .time-page .month-days button[aria-current="date"] b {
+    padding: 1px 3px;
+  }
+}
+@media (max-width: 800px) {
+  .employee-home .time-page .selected-day {
+    grid-row: 2;
+    min-height: 175px !important;
+  }
+  .employee-home .time-page .month-panel {
+    min-height: 0;
+  }
+  .employee-home .time-page .month-days button {
+    min-height: 50px;
+  }
+  .employee-home .time-page .day-key {
+    justify-content: flex-start;
+    gap: 7px 12px;
+  }
+  .employee-home .time-page .month-panel .time-tools {
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
   .employee-home
     .time-page
-    .month-days
-    button:is([data-kind="Christmas"], [data-kind="Pending"])
-    span {
-    background: currentColor;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    font-size: 0;
-    overflow: hidden;
+    :is(
+      .month-days,
+      .month-list,
+      .selected-day,
+      .time-donut,
+      .month-days button
+    ) {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .employee-home .time-page .donut-flex {
+    gap: 10px;
+  }
+  .employee-home .time-page .time-donut {
+    width: 35%;
+  }
+  .employee-home .time-page .donut-flex .time-line {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .employee-home .time-page .month-panel .time-tools [data-slot="tabs"] {
+    width: 100%;
+    align-items: stretch;
+  }
+  .employee-home .time-page .month-panel .time-tools [role="tablist"] {
+    width: 100%;
+    display: flex;
+  }
+  .employee-home .time-page .month-panel .time-tools [role="tab"] {
+    flex: 1;
   }
 }
