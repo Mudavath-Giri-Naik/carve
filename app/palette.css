@@ -1,0 +1,73 @@
+/* All surface tones share one hue. Mode sets lightness independently. */
+:root {
+  --palette-hue:253;
+  --page-tone:oklch(.974 .009 var(--palette-hue));
+  --rail-tone:oklch(.945 .016 var(--palette-hue));
+  --surface-tone:oklch(.997 .003 var(--palette-hue));
+  --raised-tone:oklch(.99 .007 var(--palette-hue));
+  --line-tone:oklch(.86 .023 var(--palette-hue));
+  --soft-tone:oklch(.921 .034 var(--palette-hue));
+  --ink-tone:oklch(.225 .03 var(--palette-hue));
+  --muted-tone:oklch(.445 .04 var(--palette-hue));
+  --action-tone:oklch(.49 .156 var(--palette-hue));
+  --link-tone:var(--action-tone);
+}
+html.dark {
+  --page-tone:oklch(.166 .027 var(--palette-hue));
+  --rail-tone:oklch(.20 .032 var(--palette-hue));
+  --surface-tone:oklch(.233 .036 var(--palette-hue));
+  --raised-tone:oklch(.212 .032 var(--palette-hue));
+  --line-tone:oklch(.335 .039 var(--palette-hue));
+  --soft-tone:oklch(.294 .049 var(--palette-hue));
+  --ink-tone:oklch(.955 .012 var(--palette-hue));
+  --muted-tone:oklch(.779 .035 var(--palette-hue));
+  --link-tone:oklch(.8 .116 var(--palette-hue));
+}
+html:root {
+  --background:var(--page-tone);--card:var(--surface-tone);--popover:var(--raised-tone);
+  --foreground:var(--ink-tone);--card-foreground:var(--ink-tone);--popover-foreground:var(--ink-tone);
+  --accent:var(--soft-tone);--secondary:var(--soft-tone);--muted:var(--soft-tone);
+  --muted-foreground:var(--muted-tone);--accent-foreground:var(--ink-tone);--secondary-foreground:var(--ink-tone);
+  --primary:var(--action-tone);--primary-foreground:white;--border:var(--line-tone);--input:var(--line-tone);--ring:var(--link-tone);
+  --sidebar:var(--rail-tone);--sidebar-foreground:var(--ink-tone);--sidebar-accent:var(--soft-tone);
+  --sidebar-accent-foreground:var(--link-tone);--sidebar-primary:var(--action-tone);--sidebar-primary-foreground:white;
+  --sidebar-ring:var(--link-tone);--sidebar-border:var(--line-tone);--chart-1:var(--link-tone);
+}
+html:root :is(.employee-home,.employee-menu.carve-nav){
+  --background:var(--page-tone);--card:var(--surface-tone);--blue:var(--link-tone);--track:var(--soft-tone);
+  --line:var(--line-tone);--ink:var(--ink-tone);--mut:var(--muted-tone);--soft:var(--soft-tone);
+  --nav-face:var(--rail-tone);--panel-edge:var(--line-tone);--panel-top:var(--surface-tone);
+  --panel-bottom:var(--raised-tone);--icon-face:var(--soft-tone);--active-face:var(--soft-tone);--active-ink:var(--link-tone);
+}
+html:root .employee-home,.employee-home .canvas,.employee-home main[data-page],html:root .employee-home .canvas>header {background:var(--page-tone)}
+html:root .employee-home .canvas header .search,html:root .employee-home button[role="combobox"]{background:var(--raised-tone);color:var(--ink-tone);border-color:var(--line-tone)}
+html:root .employee-home .canvas header .search kbd{background:var(--soft-tone);color:var(--muted-tone)}
+html:root .daily-sheet[data-slot]{--dt-bg:var(--page-tone);--dt-card:var(--surface-tone);--dt-ink:var(--ink-tone);--dt-border:var(--line-tone);--dt-focus:var(--link-tone);--dt-muted:var(--muted-tone)}
+html:root [data-sonner-toast][data-styled=true]{background:var(--raised-tone);border-color:var(--line-tone);color:var(--ink-tone);box-shadow:0 8px 28px #0002}
+html:root [data-sonner-toast] [data-description]{color:var(--muted-tone)}
+
+/* Utility colors used by shared workspace controls. */
+html:root {
+  --color-blue-50: oklch(0.97 0.015 var(--palette-hue));
+  --color-slate-50: oklch(0.97 .022 var(--palette-hue));
+  --color-blue-100: oklch(0.93 0.03 var(--palette-hue));
+  --color-slate-100: oklch(0.93 .022 var(--palette-hue));
+  --color-blue-200: oklch(0.86 0.06 var(--palette-hue));
+  --color-slate-200: oklch(0.86 .022 var(--palette-hue));
+  --color-blue-300: oklch(0.78 0.09 var(--palette-hue));
+  --color-slate-300: oklch(0.78 .022 var(--palette-hue));
+  --color-blue-400: oklch(0.69 0.13 var(--palette-hue));
+  --color-slate-400: oklch(0.69 .022 var(--palette-hue));
+  --color-blue-500: oklch(0.6 0.16 var(--palette-hue));
+  --color-slate-500: oklch(0.6 .022 var(--palette-hue));
+  --color-blue-600: oklch(0.51 0.16 var(--palette-hue));
+  --color-slate-600: oklch(0.51 .022 var(--palette-hue));
+  --color-blue-700: oklch(0.44 0.14 var(--palette-hue));
+  --color-slate-700: oklch(0.44 .022 var(--palette-hue));
+  --color-blue-800: oklch(0.37 0.11 var(--palette-hue));
+  --color-slate-800: oklch(0.37 .022 var(--palette-hue));
+  --color-blue-900: oklch(0.3 0.08 var(--palette-hue));
+  --color-slate-900: oklch(0.3 .022 var(--palette-hue));
+  --color-blue-950: oklch(0.21 0.055 var(--palette-hue));
+  --color-slate-950: oklch(0.21 .022 var(--palette-hue));
+}

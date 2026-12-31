@@ -2,7 +2,7 @@
   --inset: clamp(16px, 1.65vw, 30px);
   font-size: clamp(13px, 0.94vw, 16px);
   .work-heading > button {
-    background: #0675ee;
+    background: var(--action-tone);
     color: white;
     border: 0;
     padding-inline: 18px;
@@ -27,7 +27,7 @@
     background:
       radial-gradient(
         ellipse 37% 155% at 100% 120%,
-        color-mix(in srgb, #008cff 15%, transparent),
+        color-mix(in srgb, var(--action-tone) 15%, transparent),
         transparent
       ),
       var(--card);
@@ -39,7 +39,7 @@
     width: 39%;
     height: 100%;
     fill: none;
-    stroke: #078fff;
+    stroke: var(--action-tone);
     opacity: 0.24;
     z-index: -1;
     pointer-events: none;
@@ -50,7 +50,7 @@
     aspect-ratio: 1;
     display: grid;
     place-items: center;
-    background: linear-gradient(140deg, #059aff, #0465f0);
+    background: linear-gradient(140deg, var(--action-tone), var(--action-tone));
     background-size: cover;
     border-radius: 50%;
     color: white;
@@ -243,7 +243,7 @@
 }
 .dark .employee-home .my-info {
   --status: #52ea9c;
-  --blue: #37cdf7;
+  --blue: var(--link-tone);
 }
 @keyframes profile-in {
   from {

@@ -402,7 +402,7 @@ function Frame() {
   }, [activeTab, path]);
   const prefs = db.prefs[p.id] || {},
     theme = prefs.Appearance || "Dark";
-  useAppearance(theme);
+  useAppearance(theme, prefs["Color palette"]);
   const preview =
     r === "Employee" &&
     path === home(r) &&

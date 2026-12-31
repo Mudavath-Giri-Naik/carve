@@ -124,7 +124,7 @@
     margin-top: 3px;
   }
   .project-mark {
-    --tone: #078df8;
+    --tone: var(--action-tone);
     display: inline-grid !important;
     place-items: center;
     width: 21px;
@@ -137,7 +137,7 @@
     font-size: 12px;
   }
   .project-mark[data-i="1"] {
-    --tone: #9052ec;
+    --tone: var(--action-tone);
   }
   .project-mark[data-i="2"] {
     --tone: #02a29c;
@@ -186,7 +186,7 @@
     display: inline-grid;
     place-items: center;
     color: white;
-    background: #0b84ee;
+    background: var(--action-tone);
     border-radius: 50%;
     width: 25px;
     height: 25px;
@@ -312,7 +312,7 @@
   }
   .view-toggle button[aria-pressed="true"] {
     color: white;
-    background: #0878f8;
+    background: var(--action-tone);
   }
   .work-table {
     overflow: auto;
@@ -552,7 +552,7 @@
     opacity: 0.45;
   }
   .page-bar b {
-    background: #0878f8;
+    background: var(--action-tone);
     color: white;
   }
 }

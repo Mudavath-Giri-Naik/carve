@@ -1,3 +1,4 @@
+import { palettes } from "@/components/shared/palettes";
 import { balance } from "./leave";
 import { billing, permitted } from "@/domain/ops";
 import { summary } from "./delivery";
@@ -260,6 +261,7 @@ export function Preferences() {
       {Object.entries({
         Appearance: {
           Appearance: ["Dark", "Light", "System"],
+          "Color palette": Object.keys(palettes),
           Density: ["Comfortable", "Compact"],
         },
         Notifications: {

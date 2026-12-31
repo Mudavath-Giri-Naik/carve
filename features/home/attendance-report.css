@@ -15,7 +15,7 @@
   }
   .work-heading .work-buttons:last-child > button:last-child,
   .ar-pages [aria-current] {
-    background: #0676ed;
+    background: var(--action-tone);
     color: white;
     border-color: transparent;
   }
@@ -66,7 +66,7 @@
     display: block;
     height: 100%;
     border-radius: 10px;
-    background: linear-gradient(90deg, #066cff, #04a4ff);
+    background: linear-gradient(90deg, var(--action-tone), var(--link-tone));
     transform-origin: left;
     animation: ar-fill 0.48s ease-out;
   }
@@ -112,7 +112,7 @@
     width: 12px;
     height: 12px;
     border-radius: 4px;
-    background: #078aff;
+    background: var(--action-tone);
   }
   .ar-locations > div:last-child > div + div i {
     background: #63dfb6;
@@ -157,7 +157,7 @@
     transition: transform 0.22s;
   }
   .ar-switch[aria-checked="true"] i {
-    background: #0676ed;
+    background: var(--action-tone);
   }
   .ar-switch[aria-checked="true"] i:before {
     transform: translateX(14px);

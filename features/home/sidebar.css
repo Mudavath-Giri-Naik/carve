@@ -18,12 +18,7 @@
   background: transparent;
 }
 .employee-home aside .sidebar-edge:hover {
-  background: linear-gradient(
-    to right,
-    transparent 2px,
-    var(--line) 2px 4px,
-    transparent 4px
-  );
+  background: transparent;
 }
 .employee-home[data-rail="true"] .sidebar-edge {
   cursor: e-resize;

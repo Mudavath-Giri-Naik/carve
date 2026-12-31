@@ -33,7 +33,7 @@
     margin-left: auto;
   }
   .work-heading .work-tools > button:last-child:not([data-picker]) {
-    background: #0074ee;
+    background: var(--action-tone);
     color: white;
     border: none;
   }
@@ -292,12 +292,12 @@
     position: relative;
     width: 74%;
     border-radius: 5px 5px 0 0;
-    background: linear-gradient(#209cff, #0860cb);
+    background: linear-gradient(var(--link-tone), var(--action-tone));
     font-style: normal;
     transition: height 0.35s;
   }
   .rp-bars [aria-pressed="true"] i {
-    background: linear-gradient(#03e5e7, #00a8df);
+    background: linear-gradient(#03e5e7, var(--link-tone));
   }
   .rp-bars span {
     position: absolute;
@@ -386,7 +386,7 @@
     border-radius: 6px;
   }
   .rp-list footer button[aria-pressed="true"] {
-    background: #0074ee;
+    background: var(--action-tone);
     color: white;
   }
   button:disabled {

@@ -1,6 +1,6 @@
 .employee-home,
 .employee-menu {
-  --blue: #075af6;
+  --blue: var(--action-tone);
   --track: #e9eef7;
   --line: #d5deec;
   --soft: #eff5ff;
@@ -42,7 +42,7 @@
     width: 32px;
     height: 32px;
     border-radius: 100%;
-    background: linear-gradient(130deg, #0486ff, #073ef5);
+    background: linear-gradient(130deg, var(--action-tone), var(--action-tone));
     color: white;
     font-weight: 600;
     font-size: 13px;
@@ -50,7 +50,7 @@
   }
 }
 .dark :is(.employee-home, .employee-menu) {
-  --blue: #70abff;
+  --blue: var(--link-tone);
   --track: #283751;
   --line: #30415d;
   --soft: #192d4c;
@@ -159,7 +159,7 @@
     height: 100dvh;
     position: sticky;
     top: 0;
-    border-right: 1px solid var(--line);
+    border-right: 0;
     transition: width 0.24s;
   }
   &[data-rail="true"] aside {
@@ -383,7 +383,7 @@
     white-space: nowrap;
   }
   .primary {
-    background: linear-gradient(#126bff, #034af0);
+    background: linear-gradient(var(--action-tone), var(--action-tone));
     color: white;
     border-radius: 6px;
     padding: 0 1em;
@@ -444,7 +444,7 @@
   }
   .bars i {
     border-radius: 5px 5px 0 0;
-    background: linear-gradient(#0878ff, #0549ee);
+    background: linear-gradient(var(--action-tone), var(--action-tone));
     position: absolute;
     bottom: 0;
     left: 0;
@@ -507,7 +507,7 @@
     padding: 0 1em;
   }
   [role="tab"][aria-selected="true"] {
-    background: #075af6;
+    background: var(--action-tone);
     color: white;
     border-radius: 5px;
   }
@@ -626,7 +626,7 @@
   .meter i {
     display: block;
     height: 100%;
-    background: #086bff;
+    background: var(--action-tone);
     border-radius: inherit;
   }
   tr:nth-child(2) .meter i,
@@ -668,14 +668,14 @@
   }
   .legend i,
   .sow i {
-    background: #086bff;
+    background: var(--action-tone);
     width: 0.88em;
     height: 0.88em;
     border-radius: 3px;
     flex: none;
   }
   .sow > div > div:nth-child(2) i {
-    background: #81b6ff;
+    background: var(--link-tone);
   }
   .sow > div > div:last-child i {
     background: var(--track);
@@ -1005,7 +1005,7 @@
   --ink: #fafbff;
   --soft: #103455;
   --mut: #c5cddc;
-  --blue: #30baff;
+  --blue: var(--link-tone);
 }
 .employee-home,
 .employee-menu {
@@ -1015,7 +1015,7 @@
 }
 .employee-menu {
   padding: 0 1vw;
-  border-right: 1px solid var(--line);
+  border-right: 0;
   .brand {
     height: 8vh;
     font-size: 1.5em;
@@ -1113,7 +1113,7 @@
     min-height: 36px;
     gap: 7px;
     border-radius: 11px;
-    background: #057bf8;
+    background: var(--action-tone);
   }
   #greeting button svg {
     color: white;
@@ -1279,7 +1279,7 @@
     margin-top: 1.5vh;
   }
   .clock .primary {
-    background: #067afa;
+    background: var(--action-tone);
     padding: 0 2em;
     min-height: 34px;
     border-radius: 9px;
@@ -1444,7 +1444,7 @@
   }
   .loadbar button:first-child,
   .loadkey span:first-child i {
-    background: #039bf9;
+    background: var(--action-tone);
     color: white;
   }
   .loadbar button:nth-child(2),
@@ -1454,7 +1454,7 @@
   }
   .loadbar button:last-child,
   .loadkey span:last-child i {
-    background: #aa91ff;
+    background: var(--action-tone);
     color: white;
   }
   .project {

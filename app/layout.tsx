@@ -1,5 +1,6 @@
 import { Confirmation } from "@/components/shared/confirmation";
 import "./globals.css";
+import "./palette.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { GeistSans } from "geist/font/sans";
 import { Toaster } from "@/components/ui/sonner";

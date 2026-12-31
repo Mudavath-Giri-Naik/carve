@@ -270,7 +270,7 @@
   .att-bars > div {
     flex: 1;
     border-radius: 8px 8px 0 0;
-    background: linear-gradient(#0981ff, #00a6f4);
+    background: linear-gradient(var(--action-tone), var(--link-tone));
     text-align: center;
     transition: height 0.35s;
     min-width: 0;
@@ -383,7 +383,7 @@
     color: #a593ef;
   }
   .balance-grid button:nth-child(8) svg {
-    color: #57aad8;
+    color: var(--link-tone);
   }
   .balance-foot {
     border-top: 1px solid var(--line);
@@ -410,7 +410,7 @@
   }
   .work-buttons [data-slot="sheet-trigger"]:last-child,
   .work-buttons > button:last-child {
-    background: #057bf8;
+    background: var(--action-tone);
     color: white;
   }
 }
@@ -697,7 +697,7 @@
   }
   .month-days button[aria-current="date"] b,
   .month-list button[aria-current="date"] b {
-    background: #0667e8;
+    background: var(--action-tone);
     color: white;
     padding: 2px 5px;
     border-radius: 6px;
@@ -765,7 +765,7 @@
 }
 .dark .employee-home .time-page {
   --leave: #ff8fc8;
-  --remote: #88bcff;
+  --remote: var(--link-tone);
 }
 @keyframes calendar-in {
   from {

@@ -4,7 +4,7 @@
   --dt-ink: #15223a;
   --dt-muted: #55657e;
   --dt-border: #ccd6e4;
-  --dt-focus: #006fe5;
+  --dt-focus: var(--action-tone);
   --dt-green: #05734f;
   --dt-amber: #a15b00;
   --dt-pink: #b51366;
@@ -356,10 +356,10 @@
   .dt-save,
   .dt-save:hover {
     color: #fff;
-    background: #0577ed;
+    background: var(--action-tone);
   }
   .dt-save:hover {
-    background: #0463cf;
+    background: var(--action-tone);
   }
   .dt-error {
     order: -1;
@@ -374,7 +374,7 @@
   --dt-ink: #f1f6ff;
   --dt-muted: #b3bed0;
   --dt-border: #3d4756;
-  --dt-focus: #24dbee;
+  --dt-focus: var(--link-tone);
   --dt-green: #48e7a1;
   --dt-amber: #ffce50;
   --dt-pink: #ff90c4;

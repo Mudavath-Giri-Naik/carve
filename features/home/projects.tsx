@@ -228,7 +228,7 @@ export function ProjectPerformance({ overview }: { overview?: () => void }) {
                 ][i];
                 return (
                   <div key={label}>
-                    {label}
+                    <span className="sprint-label">{[<Target key="goals"/>, <SquareCheck key="tasks"/>, <ChartColumn key="progress"/>, <Layers key="sow"/>][i]}{label}</span>
                     <b>{i < 2 ? a[i * 2] + "/" + a[i * 2 + 1] : v + "%"}</b>
                     <Meter value={v} />
                   </div>

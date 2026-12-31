@@ -3,6 +3,8 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   Clock3,
+  Database,
+  ShieldCheck,
   Layers,
   Star,
   Users,
@@ -82,7 +84,8 @@ export function MonthSummary({ onOpen }: { onOpen: () => void }) {
       <div className="kpis">
         {[0, 2, 1, 3, 4, 9].map((i, j) => (
           <div key={i}>
-            {
+            <span className="summary-symbol" aria-hidden="true">{[<Clock3 key="hours"/>, <Layers key="allocation"/>, <Database key="mrr"/>, <Star key="rating"/>, <Users key="kudos"/>, <ShieldCheck key="compliance"/>][j]}</span>
+            <span className="summary-label">{
               [
                 "Hours logged",
                 "Allocation",
@@ -91,7 +94,7 @@ export function MonthSummary({ onOpen }: { onOpen: () => void }) {
                 "Client kudos",
                 "Compliance",
               ][j]
-            }
+            }</span>
             <b>
               {i === 9 && !d[i][0] ? (
                 <span className="clear">

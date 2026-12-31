@@ -73,9 +73,10 @@ import { ProjectPerformance } from "./projects";
 import { Tabs } from "radix-ui";
 import { motion } from "motion/react";
 import "./home.css";
+import "./dashboard.css";
 import { useToday } from "./use-today";
 import { keyOf, offset } from "./time-data";
-import { format } from "date-fns";
+import { OceanHero } from "./ocean-hero";
 const groups = [
   [
     "Workspace",
@@ -461,30 +462,8 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
       }}
     />
   );
-  const result = [
-    ...new Set([
-      ...available,
-      "My performance",
-      ...(allowed("projects") ? projects.map((p) => p.name) : []),
-      ...todo,
-      ...pending,
-      "Settings",
-    ]),
-  ];
-  return (
-    <HomeContext.Provider value={{ s, update, show, close, action, log, go }}>
-      <div className="employee-home" data-rail={compact}>
-        <aside>
-          {sidebar}
-          <button
-            aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
-            tabIndex={-1}
-            className="sidebar-edge"
-            onClick={toggle}
-          />
-        </aside>
-        <div className="canvas">
-          <header>
+  const toolbar = (
+<header>
             <button
               aria-label="Toggle sidebar"
               aria-expanded={mobile || !compact}
@@ -605,6 +584,31 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
             </DropdownMenu>
             {profile(false)}
           </header>
+  );
+  const result = [
+    ...new Set([
+      ...available,
+      "My performance",
+      ...(allowed("projects") ? projects.map((p) => p.name) : []),
+      ...todo,
+      ...pending,
+      "Settings",
+    ]),
+  ];
+  return (
+    <HomeContext.Provider value={{ s, update, show, close, action, log, go }}>
+      <div className="employee-home" data-rail={compact}>
+        <aside>
+          {sidebar}
+          <button
+            aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
+            tabIndex={-1}
+            className="sidebar-edge"
+            onClick={toggle}
+          />
+        </aside>
+        <div className="canvas">
+          {page !== "Home" && toolbar}
           <main
             key={page}
             data-role="Employee"
@@ -615,16 +619,7 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
               <EmployeePage page={page} go={go} />
             ) : (
               <>
-                <div id="greeting" className="line">
-                  <div>
-                    <h1>
-                      Good afternoon,{" "}
-                      {s.info?.["Preferred name"] || name.split(" ")[0]} <Sun />
-                    </h1>
-                    <time dateTime={keyOf(today)}>
-                      {format(today, "EEEE, d MMMM yyyy")}
-                    </time>
-                  </div>
+                <OceanHero toolbar={toolbar} name={s.info?.["Preferred name"] || name.split(" ")[0]}>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button className="primary push">
@@ -652,7 +647,7 @@ export function EmployeeHome({ open }: { open: (title: string) => void }) {
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                </div>
+                </OceanHero>
                 <Tabs.Root
                   className="home-tabs"
                   value={tab}
